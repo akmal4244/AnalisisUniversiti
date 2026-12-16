@@ -173,6 +173,7 @@
     .btn.primary, .btn.gold { background: var(--brand); border-color: var(--brand); color: #fff; }
     .btn.primary:hover, .btn.gold:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn svg, .btn .icon { flex: none; width: 18px; height: 18px; }
+    .btn svg.icon { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
     .prompt-box { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; min-width: 0; }
     .prompt-top {
@@ -650,6 +651,38 @@
     .bukti-baris dd { margin: 0; }
     .bukti-baris mark { background: #d6e6ff; color: var(--brand); font-weight: 700; padding: 0 3px; border-radius: 3px; }
     .bukti-pautan { display: block; padding: 0 14px 12px; font-size: 13px; }
+    /* Palet profesional berbilang warna: setiap kumpulan slaid ada warna sendiri */
+    :root { --c1: #1f5fad; --c2: #0f766e; --c3: #4338ca; --c4: #b45309; --c5: #047857; --c6: #9d174d; }
+    [data-group="Pengenalan"] { --g: #1f5fad; --g-soft: #e8f0fb; }
+    [data-group^="Panduan"] { --g: #0f766e; --g-soft: #e3f3f1; }
+    [data-group^="Semakan"] { --g: #4338ca; --g-soft: #ecedfc; }
+    .slide .eyeline { color: var(--g, var(--accent)); }
+    .slide .content-card { border-top: 5px solid var(--g, var(--accent)); }
+    .slide .slide-title b, .slide p b, .slide li b, .slide dd b, .slide small b { color: var(--ink); }
+    .nav-group-title[data-group] { color: var(--g); }
+    .slide-dot.is-active { background: var(--g-soft, var(--accent-soft)); color: var(--g, var(--brand)); }
+    .slide-dot.is-active .num { background: var(--g, var(--brand)); border-color: var(--g, var(--brand)); }
+    .nod:nth-child(6n+1) { --nc: var(--c1); } .nod:nth-child(6n+2) { --nc: var(--c2); } .nod:nth-child(6n+3) { --nc: var(--c3); }
+    .nod:nth-child(6n+4) { --nc: var(--c4); } .nod:nth-child(6n+5) { --nc: var(--c5); } .nod:nth-child(6n+6) { --nc: var(--c6); }
+    .nod .bulat { border-color: var(--nc); }
+    .nod b { color: var(--nc); }
+    .slide.is-active .nod .bulat { animation-name: nodNyala2; }
+    @keyframes nodNyala2 { 0%, 8% { transform: scale(1); } 14%, 70% { transform: scale(1.1); box-shadow: 0 0 0 6px color-mix(in srgb, var(--nc) 18%, transparent); } 100% { transform: scale(1); } }
+    .semak-aliran li:nth-child(6n+1) { --nc: var(--c1); } .semak-aliran li:nth-child(6n+2) { --nc: var(--c2); } .semak-aliran li:nth-child(6n+3) { --nc: var(--c3); }
+    .semak-aliran li:nth-child(6n+4) { --nc: var(--c4); } .semak-aliran li:nth-child(6n+5) { --nc: var(--c5); } .semak-aliran li:nth-child(6n+6) { --nc: var(--c6); }
+    .semak-aliran li { border-left: 5px solid var(--nc); }
+    .semak-aliran li::before { background: var(--nc); }
+    .kpi div:nth-child(1) { border-top: 4px solid var(--c1); } .kpi div:nth-child(2) { border-top: 4px solid var(--c2); }
+    .kpi div:nth-child(3) { border-top: 4px solid var(--c3); } .kpi div:nth-child(4) { border-top: 4px solid var(--c4); }
+    .kpi div:nth-child(1) b { color: var(--c1); } .kpi div:nth-child(2) b { color: var(--c2); } .kpi div:nth-child(3) b { color: var(--c3); }
+    .contoh-grid .carta:nth-child(1) { --nc: var(--c1); } .contoh-grid .carta:nth-child(2) { --nc: var(--c3); } .contoh-grid .carta:nth-child(3) { --nc: var(--c2); }
+    .contoh-grid .carta:nth-child(4) { --nc: var(--c4); } .contoh-grid .carta:nth-child(5) { --nc: var(--c6); }
+    .contoh-grid .carta { border-top: 4px solid var(--nc); }
+    .contoh-grid .carta h3 { color: var(--nc); }
+    .category-definitions .kno { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--g, var(--accent)); color: #fff; font-size: 13px; vertical-align: 1px; }
+    .banding2 .baru { border-color: var(--g, var(--accent)); }
+    .banding2 .baru h3 { color: var(--g, var(--accent)); }
+    .tanggung { border-left-color: var(--g, var(--brand)); background: var(--g-soft, var(--accent-soft)); }
   </style>
 </head>
 <body>
@@ -704,7 +737,7 @@
               <span class="title-line">Analisis Universiti Awam</span>
               <span class="title-line is-compact">dengan Gemini Skill V9</span>
             </h1>
-            <p class="subtitle">Analisis seragam, boleh disemak, sedia dimasukkan ke templat slaid.</p>
+            <p class="subtitle">Hasil analisis yang <b>seragam</b>, <b>boleh disemak</b> dan <b>sedia dimasukkan ke templat slaid</b>.</p>
             <div class="hero-support">
               <div class="pill-row hero-topic-row" aria-label="Topik utama">
                 <a class="pill pill-link" href="#4">Skill V9 · 5 Langkah Berpandu</a>
@@ -765,7 +798,7 @@
               <ul>
                 <li style="--i:0"><i>📋</i><span>Salin dan tampal <b>prompt panjang</b> setiap kali.</span></li>
                 <li style="--i:1"><i>⏳</i><span>Jawapan panjang → <b>ralat 1213</b>.</span></li>
-                <li style="--i:2"><i>🔒</i><span>Gem dipindah ke Skill; kini <b>baca sahaja</b>.</span></li>
+                <li style="--i:2"><i>🔒</i><span>Google pindahkan Gem ke Skill. Gem kini <b>baca sahaja</b>.</span></li>
                 <li style="--i:3"><i>🧭</i><span>Perlu ingat prompt setiap langkah.</span></li>
               </ul>
             </div>
@@ -775,7 +808,7 @@
                 <li style="--i:4"><i>⌨️</i><span>Taip <b>MULA</b> dan <b>TERUSKAN</b> sahaja.</span></li>
                 <li style="--i:5"><i>🪜</i><span><b>5 langkah pendek</b>, kurang ralat.</span></li>
                 <li style="--i:6"><i>📦</i><span><b>Satu pakej</b>: kemas kini sekali, semua dapat versi terkini.</span></li>
-                <li style="--i:7"><i>⚡</i><span><b>Use now</b>: skill sedia terpasang.</span></li>
+                <li style="--i:7"><i>⚡</i><span>Klik <b>Use now</b>, skill terus sedia digunakan.</span></li>
               </ul>
             </div>
           </div>
@@ -810,7 +843,7 @@
                 </a>
                 <button class="btn" type="button" data-copy-target="gem-link">Salin Pautan</button>
               </div>
-              <details class="guidance" id="gem-downloads"><summary>Fail rujukan (pilihan)</summary><div class="guidance-body"><p>Fail ini sudah dipasang dalam Skill V9.</p><div class="actions"><a class="btn" href="downloads/Arahan_Skill_V9.txt" download>Arahan Skill V9 (.txt)</a><a class="btn" href="downloads/Panduan_Analisis_UA_V8.md" download>Panduan K1–K7 &amp; risiko (.md)</a><a class="btn" href="downloads/Markah_Risiko_4x4.pdf" download>Matriks risiko 4×4 (.pdf)</a></div></div></details>
+              <details class="guidance" id="gem-downloads"><summary>Fail rujukan (pilihan)</summary><div class="guidance-body"><p>Fail ini sudah dipasang dalam Skill V9.</p><div class="actions"><a class="btn" href="downloads/Arahan_Skill_V9.txt" download>Arahan Skill V9 (.txt)</a><a class="btn" href="downloads/Panduan_Analisis_UA_V8.md" download>Panduan kategori isu &amp; risiko (.md)</a><a class="btn" href="downloads/Markah_Risiko_4x4.pdf" download>Matriks risiko 4×4 (.pdf)</a></div></div></details>
             </div>
           </div>
         </div>
@@ -871,15 +904,15 @@
               <ol class="demo-langkah" data-demo-langkah="demoMula">
                 <li><b class="n">1</b><span>Tukar PDF ke .txt dengan <b>Penukar</b>, kemudian <b>＋</b> → <b>Upload files</b>.</span></li>
                 <li><b class="n">2</b><span>Pilih semua fail <b>satu universiti</b>. Taip <b>MULA</b>.</span></li>
-                <li><b class="n">3</b><span>Hantar. Jika keluar ralat: klik <b>Try again</b>.</span></li>
-                <li><b class="n">4</b><span>Semak nama universiti dan senarai tajuk.</span></li>
+                <li><b class="n">3</b><span>Hantar. Jika ralat, klik <b>Try again</b>.</span></li>
+                <li><b class="n">4</b><span>Semak <b>nama universiti</b> dan <b>senarai tajuk</b>.</span></li>
               </ol>
               <div class="prompt-box">
                 <div class="prompt-top"><span>Taip ini sahaja</span><button class="btn" type="button" data-copy-target="prompt-mula">Salin</button></div>
                 <pre id="prompt-mula" tabindex="0">MULA</pre>
               </div>
               <a class="btn primary" href="penukar.html" style="margin-top:10px">📄 Penukar PDF → teks (disyorkan)</a>
-              <p class="small-note">Fail .txt bermuka surat lebih pantas dan tepat. PDF imbasan: muat naik PDF asal.</p>
+              <p class="small-note">Fail <b>.txt</b> lebih pantas dan tepat kerana ada <b>nombor muka surat</b>. Jika PDF ialah hasil imbasan (gambar), muat naik PDF asal.</p>
             </div>
           </div>
         </div>
@@ -892,26 +925,26 @@
           </div>
           <div class="demo-dua">
             <figure class="demo" id="demoHasil" data-demo data-saat="5">
-              <div class="demo-skrin"><div class="bingkai" data-sasar="15.5,1.5,46,28" data-cap="<b>Langkah 1</b>: dokumen dan 4 tajuk pengauditan"><img src="assets/demo/c1-langkah1.webp" alt="Hasil Langkah 1: Jadual A, B dan C" loading="lazy"></div><div class="bingkai" data-sasar="26.5,9,50.5,79" data-cap="<b>Langkah 2</b>: Jadual D0 menyemak setiap para (tiada isu tertinggal)"><img src="assets/demo/c2-langkah2-d0.webp" alt="Jadual D0 liputan para" loading="lazy"></div><div class="bingkai" data-sasar="12,4,86,70" data-cap="Jadual D: ID, kategori, skor dan <b>rujukan m/s</b> setiap isu"><img src="assets/demo/c2b-langkah2-jadualD.webp" alt="Jadual D senarai isu audit" loading="lazy"></div><div class="bingkai" data-sasar="42,8,29,19" data-cap="Isu tertinggal? <b>Juruaudit tulis pembetulan</b>, skill susun semula"><img src="assets/demo/d1-pembetulan-juruaudit.webp" alt="Mesej pembetulan juruaudit dan jawapan skill" loading="lazy"></div><div class="bingkai" data-sasar="13,1,58,80" data-cap="<b>Langkah 3</b>: isu berulang dan matriks ✔️"><img src="assets/demo/c3-langkah3-matriks.webp" alt="Matriks isu berulang" loading="lazy"></div><div class="bingkai" data-sasar="12.5,8,70,28" data-cap="<b>Langkah 4</b>: isu ikut kategori K1–K7 dan tahap keseluruhan"><img src="assets/demo/c4-langkah4-kategori.webp" alt="Ringkasan kategori dan tahap risiko" loading="lazy"></div><div class="bingkai" data-sasar="12.5,8,86,58" data-cap="<b>Langkah 5</b>: fokus pengurusan tertinggi"><img src="assets/demo/c5-langkah5-fokus.webp" alt="Jadual fokus pengurusan" loading="lazy"></div><div class="bingkai" data-sasar="15,1,57,95" data-cap="Semakan Automatik: semua ✅ sebelum diguna"><img src="assets/demo/c6-semakan-automatik.webp" alt="Jadual semakan automatik" loading="lazy"></div><div class="bingkai" data-sasar="32.4,6.1,60,65.5" data-cap="Taip <b>SLAID</b>: tajuk → isu berulang → isu ikut pengauditan → kategori → fokus"><img src="assets/demo/c7-slaid.webp" alt="Output SLAID tersusun" loading="lazy"></div></div>
+              <div class="demo-skrin"><div class="bingkai" data-sasar="15.5,1.5,46,28" data-cap="<b>Langkah 1</b>: dokumen dan 4 tajuk pengauditan"><img src="assets/demo/c1-langkah1.webp" alt="Hasil Langkah 1: Jadual A, B dan C" loading="lazy"></div><div class="bingkai" data-sasar="26.5,9,50.5,79" data-cap="<b>Langkah 2</b>: skill semak <b>setiap perenggan</b> supaya tiada isu tertinggal"><img src="assets/demo/c2-langkah2-d0.webp" alt="Jadual D0 liputan para" loading="lazy"></div><div class="bingkai" data-sasar="12,4,86,70" data-cap="Jadual D: ID, kategori, skor dan <b>rujukan m/s</b> setiap isu"><img src="assets/demo/c2b-langkah2-jadualD.webp" alt="Jadual D senarai isu audit" loading="lazy"></div><div class="bingkai" data-sasar="42,8,29,19" data-cap="Isu tertinggal? <b>Juruaudit tulis pembetulan</b>, skill susun semula"><img src="assets/demo/d1-pembetulan-juruaudit.webp" alt="Mesej pembetulan juruaudit dan jawapan skill" loading="lazy"></div><div class="bingkai" data-sasar="13,1,58,80" data-cap="<b>Langkah 3</b>: isu berulang dan matriks ✔️"><img src="assets/demo/c3-langkah3-matriks.webp" alt="Matriks isu berulang" loading="lazy"></div><div class="bingkai" data-sasar="12.5,8,70,28" data-cap="<b>Langkah 4</b>: isu ikut kategori dan tahap keseluruhan"><img src="assets/demo/c4-langkah4-kategori.webp" alt="Ringkasan kategori dan tahap risiko" loading="lazy"></div><div class="bingkai" data-sasar="12.5,8,86,58" data-cap="<b>Langkah 5</b>: fokus pengurusan tertinggi"><img src="assets/demo/c5-langkah5-fokus.webp" alt="Jadual fokus pengurusan" loading="lazy"></div><div class="bingkai" data-sasar="15,1,57,95" data-cap="Semakan Automatik: semua ✅ sebelum diguna"><img src="assets/demo/c6-semakan-automatik.webp" alt="Jadual semakan automatik" loading="lazy"></div><div class="bingkai" data-sasar="32.4,6.1,60,65.5" data-cap="Taip <b>SLAID</b>: tajuk → isu berulang → isu ikut pengauditan → kategori → fokus"><img src="assets/demo/c7-slaid.webp" alt="Output SLAID tersusun" loading="lazy"></div></div>
               <div class="demo-bawah"><p class="demo-cap"></p><div class="demo-titik"></div><button class="demo-main" type="button" aria-label="Jeda demo">⏸</button><button class="demo-penuh" type="button" aria-label="Skrin penuh demo" title="Skrin penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
             </figure>
             <div>
-              <ol class="demo-langkah" data-demo-langkah="demoHasil"><li><b class="n">1</b><span>Langkah 1: semak nama UA dan tajuk.</span></li><li><b class="n">2</b><span>Langkah 2: satu tajuk setiap jawapan (D0 + D).</span></li><li><b class="n">3</b><span>Semak rujukan m/s setiap isu.</span></li><li><b class="n">4</b><span>Isu tertinggal: tulis pembetulan + ULANG TAJUK.</span></li><li><b class="n">5</b><span>Langkah 3: isu berulang.</span></li><li><b class="n">6</b><span>Langkah 4: isu ikut kategori.</span></li><li><b class="n">7</b><span>Langkah 5: fokus pengurusan.</span></li><li><b class="n">8</b><span>Pastikan semua ✅.</span></li><li><b class="n">9</b><span>Taip SLAID: hasil tersusun untuk slaid.</span></li></ol>
+              <ol class="demo-langkah" data-demo-langkah="demoHasil"><li><b class="n">1</b><span><b>Langkah 1</b>: semak nama universiti dan senarai tajuk.</span></li><li><b class="n">2</b><span><b>Langkah 2</b>: senarai isu, <b>satu tajuk</b> setiap jawapan.</span></li><li><b class="n">3</b><span>Semak <b>nombor muka surat</b> setiap isu.</span></li><li><b class="n">4</b><span>Ada isu tertinggal? <b>Tulis pembetulan</b>, kemudian taip <b>ULANG TAJUK</b>.</span></li><li><b class="n">5</b><span><b>Langkah 3</b>: isu berulang.</span></li><li><b class="n">6</b><span><b>Langkah 4</b>: isu ikut kategori.</span></li><li><b class="n">7</b><span><b>Langkah 5</b>: fokus pengurusan tertinggi.</span></li><li><b class="n">8</b><span>Pastikan <b>Semakan Automatik</b> semua ✅.</span></li><li><b class="n">9</b><span>Taip <b>SLAID</b>: hasil disusun untuk slaid.</span></li></ol>
               <table class="rule-table" id="report-structure">
                 <thead><tr><th scope="col">Taip</th><th scope="col">Hasil</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">TERUSKAN</th><td>Tajuk atau langkah seterusnya</td></tr>
-                  <tr><th scope="row">ULANG TAJUK 2</th><td>Senarai isu tajuk 2 semula</td></tr>
-                  <tr><th scope="row">SLAID</th><td>Susun ikut slaid</td></tr>
-                  <tr><th scope="row">JSON</th><td>JSON imej semula</td></tr>
-                  <tr><th scope="row">MULA SEMULA</th><td>Universiti lain (lebih baik: sembang baharu)</td></tr>
+                  <tr><th scope="row">TERUSKAN</th><td>Ke tajuk atau langkah seterusnya</td></tr>
+                  <tr><th scope="row">ULANG TAJUK 2</th><td>Ulang senarai isu tajuk 2</td></tr>
+                  <tr><th scope="row">SLAID</th><td>Hasil disusun ikut slaid</td></tr>
+                  <tr><th scope="row">JSON</th><td>Papar semula data untuk imej</td></tr>
+                  <tr><th scope="row">MULA SEMULA</th><td>Universiti lain (lebih baik buka sembang baharu)</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
       </section>
-      <section class="slide" data-slide="7" data-nav="K1–K7 &amp; risiko" data-group="Panduan Skill V9 (langkah demi langkah)" aria-labelledby="slide-7-title">
+      <section class="slide" data-slide="7" data-nav="Kategori isu &amp; risiko" data-group="Panduan Skill V9 (langkah demi langkah)" aria-labelledby="slide-7-title">
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Rujukan pantas · Kategori dan risiko</p>
@@ -920,15 +953,15 @@
           <div class="two-col">
             <div>
               <dl class="category-definitions">
-                <dt>K1 — Tadbir Urus</dt><dd>Dasar, SOP, peranan atau pemantauan tiada / tidak jelas.</dd>
-                <dt>K2 — Tiada Mandat</dt><dd>Tindakan tanpa kuasa, lantikan atau kelulusan sah.</dd>
-                <dt>K3 — Kesilapan / Isu Teknikal</dt><dd>Punca sistem, data, rekod atau peralatan.</dd>
-                <dt>K4 — Kecuaian</dt><dd>Peraturan jelas, pegawai tidak melaksanakan.</dd>
-                <dt>K5 — Pembaziran</dt><dd>Wang dibelanjakan, manfaat tiada.</dd>
-                <dt>K6 — Pemborosan</dt><dd>Kos/kuantiti melebihi keperluan atau kelayakan.</dd>
-                <dt>K7 — Penyelewengan / Ketirisan</dt><dd>Petunjuk risiko; perlu semakan lanjut, bukan tuduhan.</dd>
+                <dt><span class="kno">1</span>Tadbir Urus</dt><dd>Dasar, SOP, peranan atau pemantauan tiada / tidak jelas.</dd>
+                <dt><span class="kno">2</span>Tiada Mandat</dt><dd>Tindakan tanpa kuasa, lantikan atau kelulusan sah.</dd>
+                <dt><span class="kno">3</span>Kesilapan / Isu Teknikal</dt><dd>Punca sistem, data, rekod atau peralatan.</dd>
+                <dt><span class="kno">4</span>Kecuaian</dt><dd>Peraturan jelas, pegawai tidak melaksanakan.</dd>
+                <dt><span class="kno">5</span>Pembaziran</dt><dd>Wang dibelanjakan, manfaat tiada.</dd>
+                <dt><span class="kno">6</span>Pemborosan</dt><dd>Kos/kuantiti melebihi keperluan atau kelayakan.</dd>
+                <dt><span class="kno">7</span>Penyelewengan / Ketirisan</dt><dd>Petunjuk risiko; perlu semakan lanjut, bukan tuduhan.</dd>
               </dl>
-              <p class="small-note">Urutan uji: <b>K7 → K2 → K5 → K6</b>, kemudian <b>K4 / K3 / K1</b>.</p>
+              <p class="small-note">Cara pilih: uji sifat isu dahulu (<b>Penyelewengan → Tiada Mandat → Pembaziran → Pemborosan</b>); jika tiada, pilih ikut punca (<b>Kecuaian / Kesilapan / Tadbir Urus</b>).</p>
             </div>
             <div class="panel pad" id="risk-rules">
               <p><strong>Skor = Kemungkinan (1–4) x Impak (1–4)</strong></p>
@@ -945,7 +978,7 @@
                 <tbody><tr><td>1–4</td><td>Rendah</td></tr><tr><td>5–8</td><td>Sederhana</td></tr><tr><td>9–12</td><td>Tinggi</td></tr><tr><td>13–16</td><td>Kritikal</td></tr></tbody>
               </table>
               </div>
-              <p class="small-note"><b>Keseluruhan UA:</b> SEPARA (isu belum lengkap) → KRITIKAL (≥ 1 Kritikal) → TINGGI (Tinggi ≥ 33.3%) → SEDERHANA (10%–33.3% atau berulang merentas tahun) → RENDAH.</p>
+              <p class="small-note"><b>Tahap keseluruhan universiti</b> (semak ikut turutan): <b>SEPARA</b> jika ada isu belum lengkap → <b>KRITIKAL</b> jika ada sekurang-kurangnya 1 isu Kritikal → <b>TINGGI</b> jika isu Tinggi ≥ 33.3% → <b>SEDERHANA</b> jika 10%–33.3% atau ada isu berulang merentas tahun → selain itu <b>RENDAH</b>.</p>
             </div>
           </div>
         </div>
@@ -969,7 +1002,7 @@
               <h3 style="margin-top:14px">Tahap risiko</h3>
               <div class="donat" style="--a:13.3%;--b:75.6%;--c:100.0%;--c1:#e0742c;--c2:#d9a520;--c3:#3f8f5f" data-tengah="45&#10;isu"></div>
               <div class="petunjuk"><span><i style="background:#e0742c"></i>Tinggi 6</span><span><i style="background:#d9a520"></i>Sederhana 28</span><span><i style="background:#3f8f5f"></i>Rendah 11</span></div></div>
-            <div class="carta"><h3>④ Isu mengikut kategori</h3><div class="bar"><span title="K1 Tadbir Urus">K1 Tadbir Urus</span><i style="--w:100%;--w-warna:#1f5fad"></i><b>23</b></div><div class="bar"><span title="K2 Tiada Mandat">K2 Tiada Mandat</span><i style="--w:17%;--w-warna:#7c3aed"></i><b>4</b></div><div class="bar"><span title="K3 Kesilapan / Teknikal">K3 Kesilapan / Teknikal</span><i style="--w:4%;--w-warna:#0e9f6e"></i><b>1</b></div><div class="bar"><span title="K4 Kecuaian">K4 Kecuaian</span><i style="--w:61%;--w-warna:#d9a520"></i><b>14</b></div><div class="bar"><span title="K5 Pembaziran">K5 Pembaziran</span><i style="--w:13%;--w-warna:#e0742c"></i><b>3</b></div><div class="bar"><span title="K6 Pemborosan">K6 Pemborosan</span><i style="--w:0%;--w-warna:#c2410c"></i><b>0</b></div><div class="bar"><span title="K7 Penyelewengan">K7 Penyelewengan</span><i style="--w:0%;--w-warna:#c23b3b"></i><b>0</b></div></div>
+            <div class="carta"><h3>④ Isu mengikut kategori</h3><div class="bar"><span title="Tadbir Urus">Tadbir Urus</span><i style="--w:100%;--w-warna:#1f5fad"></i><b>23</b></div><div class="bar"><span title="Tiada Mandat">Tiada Mandat</span><i style="--w:17%;--w-warna:#7c3aed"></i><b>4</b></div><div class="bar"><span title="Kesilapan / Teknikal">Kesilapan / Teknikal</span><i style="--w:4%;--w-warna:#0e9f6e"></i><b>1</b></div><div class="bar"><span title="Kecuaian">Kecuaian</span><i style="--w:61%;--w-warna:#d9a520"></i><b>14</b></div><div class="bar"><span title="Pembaziran">Pembaziran</span><i style="--w:13%;--w-warna:#e0742c"></i><b>3</b></div><div class="bar"><span title="Pemborosan">Pemborosan</span><i style="--w:0%;--w-warna:#c2410c"></i><b>0</b></div><div class="bar"><span title="Penyelewengan">Penyelewengan</span><i style="--w:0%;--w-warna:#c23b3b"></i><b>0</b></div></div>
             <div class="carta lebar"><h3>⑤ Fokus pengurusan tertinggi</h3><ol class="senarai-fokus"><li><b>PU3-TABUNG-05</b><span>Buku vot TAKP, TAPP, TAPI tidak dikemas kini; baki tidak selaras SAGA</span><em class="pil-kecil amaran">Tinggi · Skor 12</em></li><li><b>PU3-TABUNG-06</b><span>Buku vot TAPPWE hanya diwujudkan Ogos 2025; baki tidak selaras SAGA</span><em class="pil-kecil amaran">Tinggi · Skor 12</em></li><li><b>PU4-KEWPAP-09</b><span>Peralatan Makmal Fizik RM398,998.80 tiada senarai item</span><em class="pil-kecil amaran">Tinggi · Skor 12</em></li><li><b>PU3-TABUNG-08</b><span>Terimaan sewaan FSTP RM521,808.00 tiada dalam TOR</span><em class="pil-kecil amaran">Tinggi · Skor 9</em></li><li><b>PU3-TABUNG-10</b><span>Dokumen perbelanjaan TAPPWE RM111,499.60 tiada / tidak sepadan</span><em class="pil-kecil amaran">Tinggi · Skor 9</em></li><li><b>PU2-KPTCAP-10</b><span>Baki dana PENJANA RM737,394.10 belum diselesaikan dengan KPT</span><em class="pil-kecil amaran">Tinggi · Skor 9</em></li></ol></div>
           </div>
           <p class="small-note">4 laporan audit dalam UPNM (RAT 2024–2025) · Skill V9, 16 Dis 2026 · disemak dengan laporan asal.</p>
@@ -983,19 +1016,19 @@
           </div>
           <div class="demo-dua">
             <ol class="semak-aliran" id="auditor-checklist">
-              <li style="--i:0"><span><b>Tajuk lengkap</b><small>Bilangan tajuk dan markah rasmi sama dengan laporan.</small></span><em>✅</em></li>
-              <li style="--i:1"><span><b>Tiada isu tertinggal</b><small>Bilangan isu setiap tajuk = bilangan penemuan dalam laporan.</small></span><em>✅</em></li>
-              <li style="--i:2"><span><b>Fakta tepat</b><small>Pilih sekurang-kurangnya 3 isu; buka m/s dalam lajur Rujukan; amaun dan tarikh sama.</small></span><em>✅</em></li>
-              <li style="--i:3"><span><b>Kategori &amp; skor munasabah</b><small>Ikut K1–K7 dan rubrik; Skor = Kemungkinan x Impak.</small></span><em>✅</em></li>
-              <li style="--i:4"><span><b>Semakan Automatik semua ✅</b><small>Jika ⚠️ atau salah: tulis pembetulan kepada skill.</small></span><em>✅</em></li>
-              <li style="--i:5"><span><b>Sahkan &amp; tandatangan</b><small>Hanya hasil yang disemak boleh dibentangkan.</small></span><em>✍️</em></li>
+              <li style="--i:0"><span><b>Tajuk lengkap</b><small><b>Bilangan tajuk</b> dan <b>markah rasmi</b> sama dengan laporan.</small></span><em>✅</em></li>
+              <li style="--i:1"><span><b>Tiada isu tertinggal</b><small>Bilangan isu setiap tajuk <b>sama</b> dengan bilangan penemuan dalam laporan.</small></span><em>✅</em></li>
+              <li style="--i:2"><span><b>Fakta tepat</b><small>Pilih <b>sekurang-kurangnya 3 isu</b>, buka muka surat dalam lajur Rujukan, pastikan <b>amaun dan tarikh sama</b>.</small></span><em>✅</em></li>
+              <li style="--i:3"><span><b>Kategori &amp; skor munasabah</b><small>Kategori isu munasabah; <b>Skor = Kemungkinan × Impak</b>.</small></span><em>✅</em></li>
+              <li style="--i:4"><span><b>Semakan Automatik semua ✅</b><small>Jika ada ⚠️ atau kesilapan, <b>tulis pembetulan</b> kepada skill.</small></span><em>✅</em></li>
+              <li style="--i:5"><span><b>Sahkan &amp; tandatangan</b><small><b>Hanya hasil yang disemak</b> boleh dibentangkan.</small></span><em>✍️</em></li>
             </ol>
             <div>
               <div class="bukti">
                 <figure><figcaption><span>📄 Laporan asal</span><span>Kewangan PAP · m/s 23 · para 6.3</span></figcaption><img src="assets/demo/bukti-laporan.webp" alt="Petikan laporan asal: penggunaan melebihi peruntukan diluluskan" loading="lazy"></figure>
                 <figure><figcaption><span>🧩 Hasil Skill V9</span><span>PU4-KEWPAP-05</span></figcaption><dl class="bukti-baris">
                   <dt>Isu</dt><dd>Perbelanjaan PAPIC 2023 <mark>RM3,681.30</mark> melebihi peruntukan <mark>RM3,370.00</mark> sebanyak <mark>RM311.30</mark></dd>
-                  <dt>Kategori</dt><dd>K2 Tiada Mandat</dd>
+                  <dt>Kategori</dt><dd>Tiada Mandat</dd>
                   <dt>Skor</dt><dd>Kemungkinan 2 × Impak 2 = 4 · Rendah</dd>
                   <dt>Rujukan</dt><dd><mark>Kewangan PAP, m/s 23, para 6.3</mark></dd>
                 </dl><a class="bukti-pautan" href="assets/demo/bukti-skill.webp" target="_blank" rel="noopener">Lihat tangkapan skrin asal ↗</a></figure>
@@ -1018,14 +1051,14 @@
             <div class="nod" style="--i:2"><span class="bulat">🍌</span><b>Create image</b><small>Tampal (Ctrl+V), hantar</small></div>
             <div class="nod" style="--i:3"><span class="bulat">🔎</span><b>Semak imej</b><small>Ejaan, angka, ID</small></div>
           </div>
-          <p class="lead">Buka <b>sembang Gemini baharu</b> untuk imej. Untuk slaid, taip <b>SLAID</b> dalam sembang analisis. Hasil disusun:</p>
+          <p class="lead"><b>Imej:</b> buka <b>sembang Gemini baharu</b>. <b>Slaid:</b> taip <b>SLAID</b> dalam sembang analisis yang sama. Susunannya:</p>
           <table class="rule-table">
             <thead><tr><th scope="col">Susunan slaid</th><th scope="col">Ambil daripada</th></tr></thead>
             <tbody>
               <tr><td>1. Tajuk pengauditan</td><td>Langkah 1 (Jadual C)</td></tr>
-              <tr><td>2. Isu berulang (matriks ✔️)</td><td>Langkah 3 (Jadual F, E)</td></tr>
+              <tr><td>2. Isu berulang (matriks ✔️)</td><td>Langkah 3 (Jadual E, F)</td></tr>
               <tr><td>3. Senarai isu mengikut pengauditan</td><td>Langkah 2 (Jadual D)</td></tr>
-              <tr><td>4. Senarai isu mengikut kategori K1–K7</td><td>Langkah 4 (Jadual G, G2)</td></tr>
+              <tr><td>4. Senarai isu mengikut kategori</td><td>Langkah 4 (Jadual G, G2)</td></tr>
               <tr><td>5. Fokus pengurusan tertinggi</td><td>Langkah 5 (Jadual H + rumusan)</td></tr>
               <tr><td>6. Papan pemuka (imej)</td><td>Imej Gemini daripada JSON</td></tr>
             </tbody>
@@ -1086,11 +1119,11 @@
   <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
     <div class="qr-dialog-panel">
       <div class="qr-dialog-top">
-        <h2 class="qr-dialog-title" id="qrDialogTitle">Imbas QR bahan latihan V2</h2>
+        <h2 class="qr-dialog-title" id="qrDialogTitle">Imbas QR: Analisis Universiti Awam</h2>
         <button class="qr-close" type="button" data-close-qr>Tutup</button>
       </div>
-      <img src="assets/slide-gems-qr.png" alt="QR ke laman bahan latihan V2 • Skill V9">
-      <p class="qr-dialog-note">QR ini membuka laman bahan latihan V2, bukan akses terus kepada Skill V9. <a href="https://akmal4244.github.io/V2CustomGeminiAUD/#1" target="_blank" rel="noopener">Buka bahan V2</a>.</p>
+      <img src="assets/slide-gems-qr.png" alt="QR ke laman Analisis Universiti Awam">
+      <p class="qr-dialog-note">QR ini membuka laman ini (<b>akmal4244.github.io/AnalisisUniversiti</b>), bukan Skill V9 secara terus. <a href="https://akmal4244.github.io/AnalisisUniversiti/#1" target="_blank" rel="noopener">Buka laman</a>.</p>
     </div>
   </dialog>
 
@@ -1122,12 +1155,14 @@
       if (group && group !== lastGroup) {
         const heading = document.createElement("p");
         heading.className = "nav-group-title";
+        heading.dataset.group = group;
         heading.textContent = group;
         slideDots.appendChild(heading);
         lastGroup = group;
       }
       const dot = document.createElement("button");
       dot.className = "slide-dot";
+      dot.dataset.group = slide.dataset.group || "";
       dot.type = "button";
       const num = document.createElement("span");
       num.className = "num";

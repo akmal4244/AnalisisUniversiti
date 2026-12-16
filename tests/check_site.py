@@ -48,7 +48,8 @@ text = unescape(" ".join(p.text))
 for name in CATEGORIES:
     assert name in text, f"Category missing: {name}"
 kategori_dl = re.search(r'<dl class="category-definitions">(.*?)</dl>', html, re.S).group(1)
-assert re.findall(r'<dt>(.*?)</dt>', kategori_dl) == [f"K{i} — {name}" for i, name in enumerate(CATEGORIES, 1)], "Wrong category order"
+assert re.findall(r'<dt><span class="kno">\d</span>(.*?)</dt>', kategori_dl) == CATEGORIES, "Wrong category order"
+assert not re.search(r"K[1-7]", re.sub(r"<style.*?</style>|<script.*?</script>", "", html, flags=re.S)), "Kod K1-K7 mengelirukan; guna nama kategori"
 for legacy in ("1gVfBexcoz7m6RuwtzZM26kSmME-b7gld", "1trtwrsFdttS8hysOqr8NTfcGOal5ypMb", "/gems/edit/", "gemini.google.com/u/", "?e="):
     assert legacy not in html, f"Legacy or owner-only URL: {legacy}"
 assert p.urls.count(SKILL_URL) >= 4, "Slides 1, 3, 4 and 11 must open the shared V9 skill"

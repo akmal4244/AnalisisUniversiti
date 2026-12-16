@@ -1,8 +1,8 @@
-# Analisis Universiti Awam (V2CustomGeminiAUD)
+# Analisis Universiti Awam
 
 Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan universiti awam dengan **Gemini Skill V9**. 11 slaid statik: aliran kerja beranimasi, demo tangkapan skrin langkah demi langkah, contoh sebenar UPNM dan tanggungjawab juruaudit. Slaid Pemantauan (status 20 UA, cara lapor kemajuan) dibuang buat sementara pada 16 Dis 2026; boleh dipulihkan daripada sejarah git (commit 024f973).
 
-**Laman:** https://akmal4244.github.io/V2CustomGeminiAUD/#1
+**Laman:** https://akmal4244.github.io/AnalisisUniversiti/#1 (alamat lama akmal4244.github.io/V2CustomGeminiAUD dialihkan ke sini)
 
 ## Kenapa Skill, bukan Gem
 
@@ -14,7 +14,7 @@ Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan
 
 1. Kali pertama: buka [Skill V9 `analisis-universiti-v9`](https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing) dengan akaun @mohe.gov.my → **Add skill** → **Add**.
 2. Gemini → Skills → `analisis-universiti-v9` → **Use now**. Model **Carbon + High**; jika ralat berulang atau kuota habis, **Neon + High**.
-3. Tukar PDF laporan satu universiti kepada teks dengan [Penukar PDF](https://akmal4244.github.io/V2CustomGeminiAUD/penukar.html) (dalam pelayar sahaja), muat naik fail `.txt`, taip `MULA`.
+3. Tukar PDF laporan satu universiti kepada teks dengan [Penukar PDF](https://akmal4244.github.io/AnalisisUniversiti/penukar.html) (dalam pelayar sahaja), muat naik fail `.txt`, taip `MULA`.
 4. Taip `TERUSKAN` selepas setiap jawapan: Langkah 1 tajuk → Langkah 2 satu tajuk setiap jawapan (Jadual D0 liputan para + Jadual D) → Langkah 3 isu berulang → Langkah 4 isu ikut kategori → Langkah 5 fokus pengurusan tertinggi, JSON imej, Semakan Automatik.
 5. Jika keluar ralat: klik **Try again**. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
 6. Juruaudit semak: bilangan tajuk, Jadual D0 (tiada para tertinggal), sekurang-kurangnya 3 rujukan m/s dengan laporan asal, semua ✅. Tulis pembetulan terus kepada skill jika ada isu tertinggal.
