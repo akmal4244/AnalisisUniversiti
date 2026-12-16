@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/jata-negara.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <style>
     :root {
       --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -517,13 +517,13 @@
     .demo-langkah li b.n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--idle-bg); color: var(--muted); font-size: 14px; }
     .demo-langkah li.on { background: var(--accent-soft); border-color: rgba(31, 95, 173, .25); }
     .demo-langkah li.on b.n { background: var(--accent); color: #fff; }
-    .demo-dua { display: grid; grid-template-columns: minmax(0, calc((100vh - 350px) * 1.896 + 2px)) minmax(260px, 1fr); gap: 22px; align-items: start; }
+    .demo-dua { display: grid; grid-template-columns: minmax(0, calc((100vh - 425px) * 1.896 + 2px)) minmax(260px, 1fr); gap: 22px; align-items: start; }
     .slide:has([data-demo]) { max-width: 1560px; }
     body:has(.slide.is-active [data-demo]) .control-group { max-width: 1560px; }
     .slide:has([data-demo]) .content-card.pad { padding-top: 22px; padding-bottom: 22px; }
     .slide:has([data-demo]) .tajuk-ringkas { margin-bottom: 12px; }
     .demo-dua .demo { width: 100%; }
-    .demo-dua > div:last-child { max-height: calc(100vh - 312px); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+    .demo-dua > div:last-child { max-height: calc(100vh - 385px); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
     .demo-dua .demo-langkah { gap: 3px; }
     .demo-dua .demo-langkah li { padding: 6px 10px; font-size: 14.5px; line-height: 1.35; grid-template-columns: 26px 1fr; }
     .demo-dua .demo-langkah li b.n { width: 26px; height: 26px; font-size: 13px; }
@@ -684,6 +684,45 @@
     .banding2 .baru { border-color: var(--g, var(--accent)); }
     .banding2 .baru h3 { color: var(--g, var(--accent)); }
     .tanggung { border-left-color: var(--g, var(--brand)); background: var(--g-soft, var(--accent-soft)); }
+    /* ===== Gaya slaid Akmal Marvis (slide.akmalmarvis.com): Plus Jakarta Sans, aksen indigo #3B4FC4 ===== */
+    :root { --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; --bg: #f6f8fc; --ink: #0f172a; --text: #1e293b; --muted: #475569; --muted-2: #64748b;
+      --accent: #3b4fc4; --accent-soft: #e3e8fb; --brand: #3b4fc4; --line: #e2e8f0; --line-strong: #cbd5e1; --surface-2: #f8fafc; --info: #3b4fc4; --info-bg: #e3e8fb;
+      --c1: #3b4fc4; --c2: #0ea5e9; --c3: #7c3aed; --c4: #0d9488; --c5: #2563eb; --c6: #db2777; }
+    [data-group] { --g: #3b4fc4; --g-soft: #e3e8fb; }
+    body { background: var(--bg); color: var(--text); }
+    .slide .content-card { background: transparent; border: 0; border-top: 0; box-shadow: none; }
+    .slide .content-card.pad { padding: 6px 2px 10px; }
+    .eyeline { margin: 0 0 6px; font-size: 19px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--accent); }
+    .slide-title { font-weight: 800; letter-spacing: -.035em; line-height: 1.06; color: var(--ink); }
+    .slide-title.small { font-size: 46px; }
+    .slide-title em, .title-line em { font-style: normal; color: var(--accent); }
+    .title-line { font-size: 78px; font-weight: 800; letter-spacing: -.045em; line-height: 1.02; }
+    .title-line.is-compact { margin-top: 16px; font-size: 34px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); }
+    .subtitle, .lead { color: var(--muted); font-size: 20px; line-height: 1.55; }
+    .subtitle b, .lead b { color: var(--ink); }
+    .carta, .banding2 > div, .prompt-box, .kpi div, .bukti figure, .guidance, .semak-aliran li, .rule-table, .tanggung, .callout, .profile-card, .hero-card { border-radius: 20px; }
+    .carta, .banding2 > div, .prompt-box, .kpi div, .bukti figure, .guidance, .semak-aliran li { background: #fff; border-color: var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+    .banding2 .lama { background: #fff; }
+    .banding2 .baru { border: 2px solid var(--accent); box-shadow: 0 14px 34px rgba(59, 79, 196, .14); }
+    .callout, .tanggung { border-left: 0; background: var(--accent-soft); color: var(--ink); }
+    .btn { border-radius: 12px; font-weight: 700; }
+    .btn.primary, .btn.gold { background: var(--accent); border-color: var(--accent); }
+    .btn.primary:hover, .btn.gold:hover { background: #2f3fa6; border-color: #2f3fa6; }
+    .pill-link { border-radius: 12px; }
+    .list { list-style: none; padding-left: 0; }
+    .list li { position: relative; padding-left: 30px; }
+    .list li::before { content: ""; position: absolute; left: 0; top: .42em; width: 14px; height: 14px; border-radius: 4px; background: var(--accent); }
+    .deck-controls { background: #fff; border-top: 1px solid var(--line); }
+    .nav-btn { border-radius: 14px; }
+    #nextBtn { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #nextBtn .nav-dir, #nextBtn .nav-target { color: #fff; }
+    #nextBtn:hover:not(:disabled) { background: #2f3fa6; }
+    .slide-dot.is-active { background: var(--accent-soft); color: var(--accent); }
+    .slide-dot.is-active .num { background: var(--accent); border-color: var(--accent); }
+    .nav-group-title[data-group] { color: var(--muted-2); }
+    .demo-langkah li.on { background: var(--accent-soft); border-color: transparent; }
+    .demo-langkah li.on b.n { background: var(--accent); }
+    .nod code { background: var(--accent); }
   </style>
 </head>
 <body>
@@ -735,7 +774,7 @@
         <div class="hero-grid">
           <div>
             <h1 class="slide-title" id="slide-1-title">
-              <span class="title-line">Analisis Universiti Awam</span>
+              <span class="title-line">Analisis <em>Universiti Awam</em></span>
               <span class="title-line is-compact">dengan Gemini Skill V9</span>
             </h1>
             <p class="subtitle">Hasil analisis yang <b>seragam</b>, <b>boleh disemak</b> dan <b>sedia dimasukkan ke templat slaid</b>.</p>
@@ -791,7 +830,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Mulai V9 · Gem diganti Skill</p>
-            <h2 class="slide-title small" id="slide-2-title">Kenapa Skill, bukan Gem?</h2>
+            <h2 class="slide-title small" id="slide-2-title">Kenapa <em>Skill</em>, bukan Gem?</h2>
           </div>
           <div class="banding2">
             <div class="lama">
@@ -821,7 +860,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Aliran kerja · lebih kurang 30–45 minit setiap universiti</p>
-            <h2 class="slide-title small" id="slide-3-title">Aliran analisis langkah demi langkah</h2>
+            <h2 class="slide-title small" id="slide-3-title">Aliran analisis <em>langkah demi langkah</em></h2>
           </div>
           <div class="aliran" style="--n:6">
             <div class="nod" style="--i:0"><span class="bulat">🧩</span><b>Buka Skill</b><small>Use now · Carbon/Neon · High</small></div>
@@ -853,7 +892,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Tahap 1 · Buka skill dan pilih model</p>
-            <h2 class="slide-title small" id="slide-4-title">Buka Skill V9 dengan model paling tinggi</h2>
+            <h2 class="slide-title small" id="slide-4-title">Buka Skill V9 dengan <em>model paling tinggi</em></h2>
           </div>
           <div class="demo-dua">
             <figure class="demo" id="demoBuka" data-demo data-saat="4">
@@ -889,7 +928,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Tahap 2 · Satu sembang = satu universiti</p>
-            <h2 class="slide-title small" id="slide-5-title">Muat naik laporan, kemudian taip MULA</h2>
+            <h2 class="slide-title small" id="slide-5-title">Muat naik laporan, kemudian taip <em>MULA</em></h2>
           </div>
           <div class="demo-dua">
             <figure class="demo" id="demoMula" data-demo data-saat="4.5">
@@ -922,7 +961,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Tahap 3 · Taip TERUSKAN selepas setiap jawapan</p>
-            <h2 class="slide-title small" id="slide-6-title">Skill membimbing anda dalam 5 langkah</h2>
+            <h2 class="slide-title small" id="slide-6-title">Skill membimbing anda dalam <em>5 langkah</em></h2>
           </div>
           <div class="demo-dua">
             <figure class="demo" id="demoHasil" data-demo data-saat="5">
@@ -949,7 +988,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Rujukan pantas · Kategori dan risiko</p>
-            <h2 class="slide-title small" id="slide-7-title">Tujuh kategori isu dan tahap risiko</h2>
+            <h2 class="slide-title small" id="slide-7-title">Tujuh kategori isu dan <em>tahap risiko</em></h2>
           </div>
           <div class="two-col">
             <div>
@@ -988,7 +1027,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Contoh sebenar · Universiti Pertahanan Nasional Malaysia (UPNM) · hasil Skill V9 yang telah disemak</p>
-            <h2 class="slide-title small" id="slide-8-title">Hasil analisis UPNM ikut susunan pengurusan</h2>
+            <h2 class="slide-title small" id="slide-8-title">Hasil analisis UPNM ikut <em>susunan pengurusan</em></h2>
           </div>
           <div class="kpi">
             <div><b>4</b><span>tajuk pengauditan</span></div>
@@ -1013,7 +1052,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Juruaudit · Semak sebelum guna</p>
-            <h2 class="slide-title small" id="slide-9-title">Tanggungjawab juruaudit menyemak hasil</h2>
+            <h2 class="slide-title small" id="slide-9-title">Tanggungjawab juruaudit <em>menyemak hasil</em></h2>
           </div>
           <div class="demo-dua">
             <ol class="semak-aliran" id="auditor-checklist">
@@ -1044,7 +1083,7 @@
         <div class="content-card panel pad template-slide">
           <div class="tajuk-ringkas">
             <p class="eyeline">Selepas semakan · Imej dan templat slaid</p>
-            <h2 class="slide-title small" id="slide-10-title">Buat rumusan visual menggunakan Gemini Image</h2>
+            <h2 class="slide-title small" id="slide-10-title">Buat rumusan visual menggunakan <em>Gemini Image</em></h2>
           </div>
           <div class="aliran" style="--n:4">
             <div class="nod" style="--i:0"><span class="bulat">📋</span><b>Salin JSON</b><small>Langkah 5, ikon dua kotak</small></div>
@@ -1077,7 +1116,7 @@
         <div class="two-col">
           <div>
             <p class="eyeline">Senarai Semak Akhir</p>
-            <h2 class="slide-title small" id="slide-11-title">Pastikan peserta boleh melaksanakannya sendiri</h2>
+            <h2 class="slide-title small" id="slide-11-title">Pastikan peserta boleh <em>melaksanakannya sendiri</em></h2>
             <p class="subtitle">Lima langkah bagi setiap universiti.</p>
             <ul class="list"><li>Buka Skill V9: model <b>Carbon</b> (atau <b>Neon</b> jika ralat), Thinking <b>High</b>.</li><li>Tukar PDF ke teks dengan <a href="penukar.html">Penukar PDF</a>, muat naik, taip <b>MULA</b>.</li><li>Taip <b>TERUSKAN</b> hingga “🎉 Analisis siap”.</li><li>Juruaudit semak: tajuk, bilangan isu, 3 rujukan m/s, semua ✅.</li><li>Taip <b>SLAID</b>; jana imej rumusan dengan JSON.</li></ul>
             <div class="actions">

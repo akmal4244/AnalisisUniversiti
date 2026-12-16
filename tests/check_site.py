@@ -111,6 +111,7 @@ image = json.loads(re.search(r"```json\n(.*?)\n```", panduan, re.S).group(1))
 assert [c["kod"] for c in image["taburan_7_kategori"]] == [f"K{i}" for i in range(1, 8)]
 
 sections = {int(n): body for n, body in re.findall(r'<section\b[^>]*data-slide="(\d+)"[^>]*>(.*?)</section>', html, re.S)}
+sections = {n: re.sub(r'<[^>]+>', '', body) for n, body in sections.items()}  # banding teks tanpa tag (tajuk ada <em>)
 assert "Kenapa Skill, bukan Gem?" in sections[2]
 assert "Aliran analisis langkah demi langkah" in sections[3]
 assert not re.search(r"Skill V[1-8]|Custom Gemini V", re.sub(r"<style.*?</style>", "", html, flags=re.S)), "Nama atau versi lama"
