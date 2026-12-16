@@ -47,7 +47,8 @@ assert {"gem-link", "prompt-mula"} <= set(p.copy_targets)
 text = unescape(" ".join(p.text))
 for name in CATEGORIES:
     assert name in text, f"Category missing: {name}"
-assert re.findall(r'<dt>(.*?)</dt>', html) == [f"K{i} — {name}" for i, name in enumerate(CATEGORIES, 1)], "Wrong category order"
+kategori_dl = re.search(r'<dl class="category-definitions">(.*?)</dl>', html, re.S).group(1)
+assert re.findall(r'<dt>(.*?)</dt>', kategori_dl) == [f"K{i} — {name}" for i, name in enumerate(CATEGORIES, 1)], "Wrong category order"
 for legacy in ("1gVfBexcoz7m6RuwtzZM26kSmME-b7gld", "1trtwrsFdttS8hysOqr8NTfcGOal5ypMb", "/gems/edit/", "gemini.google.com/u/", "?e="):
     assert legacy not in html, f"Legacy or owner-only URL: {legacy}"
 assert p.urls.count(SKILL_URL) >= 4, "Slides 1, 3, 4 and 11 must open the shared V9 skill"
