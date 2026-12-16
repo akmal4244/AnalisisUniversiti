@@ -493,7 +493,8 @@
 
     /* Pemain demo tangkapan skrin */
     .demo { margin: 0; }
-    .demo-skrin { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); background: #fff; box-shadow: 0 18px 40px rgba(11, 58, 110, .14); aspect-ratio: 1864 / 983; }
+    .demo-skrin { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); background: #fff; box-shadow: 0 18px 40px rgba(11, 58, 110, .14); }
+    .demo-skrin::after { content: ""; display: block; aspect-ratio: 1400 / 738; }
     .demo-skrin::before { content: ""; display: block; height: 26px; background: #eef1f5 radial-gradient(circle at 14px 13px, #ef6b5f 4px, transparent 5px), radial-gradient(circle at 30px 13px, #f5bd4f 4px, transparent 5px), radial-gradient(circle at 46px 13px, #5fc454 4px, transparent 5px); background-color: #eef1f5; border-bottom: 1px solid var(--line); }
     .demo-skrin .bingkai { position: absolute; inset: 26px 0 0 0; opacity: 0; transition: opacity .6s ease; }
     .demo-skrin .bingkai.on { opacity: 1; }
@@ -857,11 +858,11 @@
           <div class="demo-dua">
             <figure class="demo" id="demoBuka" data-demo data-saat="4">
               <div class="demo-skrin">
-                <div class="bingkai" data-sasar="59.8,0.3,6.4,4.6" data-cap="Kali pertama: buka pautan Skill V9 → <b>Add skill</b> → <b>Add</b>"><img src="assets/demo/a0-tambah-skill.webp" alt="Halaman Review shared skill dengan butang Add skill" loading="lazy"></div>
+                <div class="bingkai" data-sasar="60.6,0.4,5.2,4.4" data-cap="Kali pertama: buka pautan Skill V9 → <b>Add skill</b> → <b>Add</b>"><img src="assets/demo/a0-tambah-skill.webp" alt="Halaman Review shared skill dengan butang Add skill" loading="lazy"></div>
                 <div class="bingkai" data-sasar="32.1,25.7,15.8,7.4" data-cap="Gemini → <b>Skills</b> → pilih <b>analisis-universiti-v9</b>"><img src="assets/demo/a1-senarai-skills.webp" alt="Senarai Skills dalam Gemini" loading="lazy"></div>
                 <div class="bingkai" data-sasar="60.3,6.3,9.1,3.7" data-cap="Klik <b>⋯</b> → <b>Use now</b>"><img src="assets/demo/a2-menu-use-now.webp" alt="Menu Skill actions: Use now" loading="lazy"></div>
                 <div class="bingkai" data-sasar="51.8,68.8,21.7,23.3" data-cap="Pilih <b>Carbon</b> dan Thinking level <b>High</b>"><img src="assets/demo/a3-model-carbon-high.webp" alt="Pemilih model: Carbon, Thinking level High" loading="lazy"></div>
-                <div class="bingkai" data-sasar="36.2,47.6,19,4.6" data-cap="Sembang baharu dengan <b>skill sedia terpasang</b>"><img src="assets/demo/a4-sembang-skill.webp" alt="Sembang baharu dengan cip skill" loading="lazy"></div>
+                <div class="bingkai" data-sasar="36.3,47.6,10.6,4.6" data-cap="Sembang baharu dengan <b>skill sedia terpasang</b>"><img src="assets/demo/a4-sembang-skill.webp" alt="Sembang baharu dengan cip skill" loading="lazy"></div>
               </div>
               <div class="demo-bawah"><p class="demo-cap"></p><div class="demo-titik"></div><button class="demo-main" type="button" aria-label="Jeda demo">⏸</button><button class="demo-penuh" type="button" aria-label="Skrin penuh demo" title="Skrin penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
             </figure>
@@ -896,7 +897,7 @@
                 <div class="bingkai" data-sasar="35,53.3,12,3.7" data-cap="Klik <b>＋</b> → <b>Upload files</b>"><img src="assets/demo/b1-menu-muat-naik.webp" alt="Menu muat naik fail" loading="lazy"></div>
                 <div class="bingkai" data-sasar="33.7,46.7,35.4,23.4" data-cap="Pilih <b>semua laporan</b> satu universiti, taip <b>MULA</b>"><img src="assets/demo/b2-fail-dan-mula.webp" alt="Lima fail dilampirkan dan MULA ditaip" loading="lazy"></div>
                 <div class="bingkai" data-sasar="65.6,64.2,3.4,5.2" data-cap="Tekan <b>Hantar</b>. Tunggu: Carbon High mengambil masa"><img src="assets/demo/b2-fail-dan-mula.webp" alt="Butang hantar" loading="lazy"></div>
-                <div class="bingkai" data-sasar="15.5,1.5,46,28" data-cap="<b>Langkah 1</b>: senarai dokumen dan tajuk pengauditan"><img src="assets/demo/c1-langkah1.webp" alt="Hasil Langkah 1" loading="lazy"></div>
+                <div class="bingkai" data-sasar="26.5,4,49,48" data-cap="<b>Langkah 1</b>: senarai dokumen dan tajuk pengauditan"><img src="assets/demo/c1-langkah1.webp" alt="Hasil Langkah 1" loading="lazy"></div>
               </div>
               <div class="demo-bawah"><p class="demo-cap"></p><div class="demo-titik"></div><button class="demo-main" type="button" aria-label="Jeda demo">⏸</button><button class="demo-penuh" type="button" aria-label="Skrin penuh demo" title="Skrin penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
             </figure>
@@ -925,7 +926,7 @@
           </div>
           <div class="demo-dua">
             <figure class="demo" id="demoHasil" data-demo data-saat="5">
-              <div class="demo-skrin"><div class="bingkai" data-sasar="15.5,1.5,46,28" data-cap="<b>Langkah 1</b>: dokumen dan 4 tajuk pengauditan"><img src="assets/demo/c1-langkah1.webp" alt="Hasil Langkah 1: Jadual A, B dan C" loading="lazy"></div><div class="bingkai" data-sasar="26.5,9,50.5,79" data-cap="<b>Langkah 2</b>: skill semak <b>setiap perenggan</b> supaya tiada isu tertinggal"><img src="assets/demo/c2-langkah2-d0.webp" alt="Jadual D0 liputan para" loading="lazy"></div><div class="bingkai" data-sasar="12,4,86,70" data-cap="Jadual D: ID, kategori, skor dan <b>rujukan m/s</b> setiap isu"><img src="assets/demo/c2b-langkah2-jadualD.webp" alt="Jadual D senarai isu audit" loading="lazy"></div><div class="bingkai" data-sasar="42,8,29,19" data-cap="Isu tertinggal? <b>Juruaudit tulis pembetulan</b>, skill susun semula"><img src="assets/demo/d1-pembetulan-juruaudit.webp" alt="Mesej pembetulan juruaudit dan jawapan skill" loading="lazy"></div><div class="bingkai" data-sasar="13,1,58,80" data-cap="<b>Langkah 3</b>: isu berulang dan matriks ✔️"><img src="assets/demo/c3-langkah3-matriks.webp" alt="Matriks isu berulang" loading="lazy"></div><div class="bingkai" data-sasar="12.5,8,70,28" data-cap="<b>Langkah 4</b>: isu ikut kategori dan tahap keseluruhan"><img src="assets/demo/c4-langkah4-kategori.webp" alt="Ringkasan kategori dan tahap risiko" loading="lazy"></div><div class="bingkai" data-sasar="12.5,8,86,58" data-cap="<b>Langkah 5</b>: fokus pengurusan tertinggi"><img src="assets/demo/c5-langkah5-fokus.webp" alt="Jadual fokus pengurusan" loading="lazy"></div><div class="bingkai" data-sasar="15,1,57,95" data-cap="Semakan Automatik: semua ✅ sebelum diguna"><img src="assets/demo/c6-semakan-automatik.webp" alt="Jadual semakan automatik" loading="lazy"></div><div class="bingkai" data-sasar="32.4,6.1,60,65.5" data-cap="Taip <b>SLAID</b>: tajuk → isu berulang → isu ikut pengauditan → kategori → fokus"><img src="assets/demo/c7-slaid.webp" alt="Output SLAID tersusun" loading="lazy"></div></div>
+              <div class="demo-skrin"><div class="bingkai" data-sasar="30.5,77.5,26,9" data-cap="<b>Langkah 1</b>: dokumen dan 4 tajuk pengauditan"><img src="assets/demo/c1-langkah1.webp" alt="Hasil Langkah 1: Jadual A, B dan C" loading="lazy"></div><div class="bingkai" data-sasar="26.5,9,50.5,79" data-cap="<b>Langkah 2</b>: skill semak <b>setiap perenggan</b> supaya tiada isu tertinggal"><img src="assets/demo/c2-langkah2-d0.webp" alt="Jadual D0 liputan para" loading="lazy"></div><div class="bingkai" data-sasar="22.5,4,77,74" data-cap="Jadual D: ID, kategori, skor dan <b>rujukan m/s</b> setiap isu"><img src="assets/demo/c2b-langkah2-jadualD.webp" alt="Jadual D senarai isu audit" loading="lazy"></div><div class="bingkai" data-sasar="42.5,4.5,27.5,16" data-cap="Isu tertinggal? <b>Juruaudit tulis pembetulan</b>, skill susun semula"><img src="assets/demo/d1-pembetulan-juruaudit.webp" alt="Mesej pembetulan juruaudit dan jawapan skill" loading="lazy"></div><div class="bingkai" data-sasar="25.5,1.5,51,83" data-cap="<b>Langkah 3</b>: isu berulang dan matriks ✔️"><img src="assets/demo/c3-langkah3-matriks.webp" alt="Matriks isu berulang" loading="lazy"></div><div class="bingkai" data-sasar="26.5,7,41,86" data-cap="<b>Langkah 4</b>: isu ikut kategori dan tahap keseluruhan"><img src="assets/demo/c4-langkah4-kategori.webp" alt="Ringkasan kategori dan tahap risiko" loading="lazy"></div><div class="bingkai" data-sasar="26.5,7.5,72.5,58" data-cap="<b>Langkah 5</b>: fokus pengurusan tertinggi"><img src="assets/demo/c5-langkah5-fokus.webp" alt="Jadual fokus pengurusan" loading="lazy"></div><div class="bingkai" data-sasar="30.5,1,41,95" data-cap="Semakan Automatik: semua ✅ sebelum diguna"><img src="assets/demo/c6-semakan-automatik.webp" alt="Jadual semakan automatik" loading="lazy"></div><div class="bingkai" data-sasar="26.5,5.5,73,67" data-cap="Taip <b>SLAID</b>: tajuk → isu berulang → isu ikut pengauditan → kategori → fokus"><img src="assets/demo/c7-slaid.webp" alt="Output SLAID tersusun" loading="lazy"></div></div>
               <div class="demo-bawah"><p class="demo-cap"></p><div class="demo-titik"></div><button class="demo-main" type="button" aria-label="Jeda demo">⏸</button><button class="demo-penuh" type="button" aria-label="Skrin penuh demo" title="Skrin penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
             </figure>
             <div>
@@ -1482,8 +1483,13 @@
           if (s.length === 4) {
             const tinggi = skrin.clientHeight, atas = 26 / tinggi * 100;
             // Zum ke kawasan sasaran supaya butiran tangkapan skrin jelas (maksimum 2.2x).
-            const z = Math.max(1, Math.min(2.2, 55 / s[2], 55 / s[3]));
-            const ox = s[0] + s[2] / 2, oy = s[1] + s[3] / 2;
+            // Pusat zum dihadkan supaya seluruh kotak merah kekal dalam bingkai (jidar 2%); zum dikurangkan jika perlu.
+            const had = (mula, panjang, zz) => [(zz * (mula + panjang) - 98) / (zz - 1), (zz * mula - 2) / (zz - 1)];
+            let z = Math.max(1, Math.min(2.2, 55 / s[2], 55 / s[3]));
+            for (; z > 1.02; z -= 0.05) { const [a1, b1] = had(s[0], s[2], z), [a2, b2] = had(s[1], s[3], z); if (a1 <= b1 && a2 <= b2) break; }
+            if (z <= 1.02) z = 1;
+            const pusat = (mula, panjang) => { const c = mula + panjang / 2; if (z === 1) return c; const [lo, hi] = had(mula, panjang, z); return Math.min(Math.max(c, lo, 0), hi, 100); };
+            const ox = pusat(s[0], s[2]), oy = pusat(s[1], s[3]);
             const b = bingkai[k]; b.classList.remove("zum"); b.style.setProperty("--z", z); b.style.setProperty("--ox", `${ox}%`); b.style.setProperty("--oy", `${oy}%`);
             const px = s[0] + s[2] * 0.6, py = s[1] + s[3] * 0.6;
             const letak = (zz) => { kursor.style.left = `${ox + zz * (px - ox)}%`; kursor.style.top = `${atas + (oy + zz * (py - oy)) * (100 - atas) / 100}%`; };
