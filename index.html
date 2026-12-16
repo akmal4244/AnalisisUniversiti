@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Custom Gemini V9 untuk Analisis Laporan Audit</title>
-  <meta name="description" content="Panduan latihan Custom Gemini V9: skill berpandu 5 langkah, jadual ringkas dengan rujukan, 7 kategori, semakan dan rumusan visual.">
+  <title>Analisis Universiti Awam</title>
+  <meta name="description" content="Analisis Universiti Awam: panduan Unit Audit Dalam KPT menganalisis laporan pengauditan universiti awam dengan Gemini Skill V9.">
   <link rel="icon" href="assets/jata-negara.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,17 +17,17 @@
       --accent-soft: #eaf1fa;
       --ink: #14213d;
       --text: #2b3445;
-      --muted: #5a6577;
+      --muted: #4d5e78;
       --muted-2: #8a94a3;
-      --line: #dde3ea;
-      --line-strong: #c6cfda;
-      --bg: #f4f6f9;
+      --line: #d5e1f1;
+      --line-strong: #b8cae3;
+      --bg: #edf3fb;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
+      --surface-2: #f4f8fe;
       --ok: #2f6b4f;  --ok-bg: #e8f2ec;
       --info: #1f5fad; --info-bg: #e8f0fa;
       --warn: #8a5a08; --warn-bg: #fbf1de;
-      --idle: #5b6676; --idle-bg: #eef1f5;
+      --idle: #51627c; --idle-bg: #ebf1fa;
       --radius: 12px;
       --topbar: 64px;
     }
@@ -579,7 +579,7 @@
     .bukti figure { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-strong); background: #fff; }
     .bukti figcaption { padding: 8px 12px; font-size: 13px; font-weight: 600; background: var(--surface-2); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
     .bukti img { display: block; width: 100%; }
-    .tanggung { border-left: 5px solid var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--ink); }
+    .tanggung { border-left: 5px solid var(--brand); background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; font-size: 15px; color: var(--ink); }
 
     @media (max-width: 900px) {
       .aliran { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
@@ -648,7 +648,7 @@
     .bukti-baris { margin: 0; padding: 12px 14px; display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; font-size: 15px; line-height: 1.4; }
     .bukti-baris dt { color: var(--muted); font-weight: 600; }
     .bukti-baris dd { margin: 0; }
-    .bukti-baris mark { background: #fff1b8; padding: 0 3px; border-radius: 3px; }
+    .bukti-baris mark { background: #d6e6ff; color: var(--brand); font-weight: 700; padding: 0 3px; border-radius: 3px; }
     .bukti-pautan { display: block; padding: 0 14px 12px; font-size: 13px; }
   </style>
 </head>
@@ -660,11 +660,11 @@
   <div class="app">
     <header class="deck-topbar">
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu slaid" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <div class="brand" aria-label="Custom Gemini untuk Analisis Laporan Audit">
+      <div class="brand" aria-label="Analisis Universiti Awam">
         <span class="brand-mark" aria-hidden="true">
           <img class="brand-logo" src="assets/jata-negara.svg" alt="">
         </span>
-        <span class="brand-text"><span class="brand-name">Custom Gemini V9: Analisis Laporan Audit</span><span class="brand-sub">Unit Audit Dalam, Kementerian Pendidikan Tinggi</span></span>
+        <span class="brand-text"><span class="brand-name">Analisis Universiti Awam</span><span class="brand-sub">Unit Audit Dalam, Kementerian Pendidikan Tinggi</span></span>
       </div>
       <div class="top-actions">
         <span class="counter" id="slideCounter">1 / 11</span>
@@ -701,18 +701,16 @@
         <div class="hero-grid">
           <div>
             <h1 class="slide-title" id="slide-1-title">
-              <span class="title-line">Custom Gemini</span>
-              <span class="title-line is-compact">untuk Analisis Laporan Audit</span>
+              <span class="title-line">Analisis Universiti Awam</span>
+              <span class="title-line is-compact">dengan Gemini Skill V9</span>
             </h1>
             <p class="subtitle">Analisis seragam, boleh disemak, sedia dimasukkan ke templat slaid.</p>
             <div class="hero-support">
               <div class="pill-row hero-topic-row" aria-label="Topik utama">
-                <span class="pill">Skill V9 · 5 Langkah Berpandu</span>
-                <span class="pill">Laporan Pengauditan</span>
-                <span class="pill">Jadual Ringkas + Rujukan</span>
-                <span class="pill">Hasil Analisis</span>
-                <a class="pill pill-link" href="#12">Status Analisis UA</a>
-                <a class="pill pill-link" href="#13">Cara lapor kemajuan</a>
+                <a class="pill pill-link" href="#4">Skill V9 · 5 Langkah Berpandu</a>
+                <a class="pill pill-link" href="#8">Contoh Sebenar UPNM</a>
+                <a class="pill pill-link" href="#9">Tanggungjawab Juruaudit</a>
+                <a class="pill pill-link" href="penukar.html">Penukar PDF → Teks</a>
               </div>
             </div>
           </div>
@@ -729,7 +727,7 @@
                   <span class="nameplate-unit">Unit Audit Dalam, Kementerian Pendidikan Tinggi</span>
                 </div>
                 <div class="gemini-tools">
-                  <a class="gemini-badge gemini-link" href="https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing" target="_blank" rel="noopener" aria-label="Buka Custom Gemini">
+                  <a class="gemini-badge gemini-link" href="https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing" target="_blank" rel="noopener" aria-label="Buka Skill V9">
                     <svg class="gemini-mark" viewBox="0 0 24 24" aria-hidden="true">
                       <defs>
                         <linearGradient id="geminiGradient" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
@@ -752,21 +750,6 @@
           </div>
         </div>
         <!-- STATUS-RINGKAS:MULA (dijana oleh tools/jana_status.py; jangan sunting secara manual) -->
-        <section class="fp-status panel" aria-labelledby="fp-status-title">
-          <div class="fp-head">
-            <h2 class="fp-title" id="fp-status-title">Status analisis 20 UA</h2>
-            <p class="fp-asof"><span class="fp-live" data-sumber hidden>Langsung dari AuditMe</span><span data-asof>Kedudukan pada 4 Disember 2026</span></p>
-            <a class="fp-more" href="#12">Butiran penuh</a>
-          </div>
-          <div class="fp-body">
-            <div class="fp-kpi">
-              <ul class="fp-nums" aria-label="Ringkasan status 20 UA"><li class="st-ok"><b data-n="S">2</b><span>Selesai</span></li><li class="st-info"><b data-n="D">6</b><span>Slaid dikemukakan</span></li><li class="st-warn"><b data-n="A">7</b><span>Draf analisis</span></li><li class="st-idle"><b data-n="B">5</b><span>Belum bermula</span></li></ul>
-              <div class="st-bar" data-bar role="img" aria-label="Taburan status 20 UA"><span class="st-ok" style="width:10.00%"></span><span class="st-info" style="width:30.00%"></span><span class="st-warn" style="width:35.00%"></span><span class="st-idle" style="width:25.00%"></span></div>
-            </div>
-            <ul class="fp-sek" aria-label="Status mengikut seksyen"><li><a class="fp-tile" href="#12" data-ke-seksyen="SAK 1" title="Butiran Seksyen Audit Kewangan 1"><span class="fp-tile-head"><strong>SAK 1</strong><span data-sek-sedia="SAK 1">1/4 slaid sedia</span></span><span class="ua-chips"><span class="ua-chip" data-ua="UM"><span class="dot st-idle" aria-hidden="true"></span>UM<span class="sr-only"> – Belum bermula</span></span><span class="ua-chip" data-ua="USM"><span class="dot st-warn" aria-hidden="true"></span>USM<span class="sr-only"> – Draf analisis</span></span><span class="ua-chip" data-ua="UMPSA"><span class="dot st-warn" aria-hidden="true"></span>UMPSA<span class="sr-only"> – Draf analisis</span></span><span class="ua-chip" data-ua="UMT"><span class="dot st-info" aria-hidden="true"></span>UMT<span class="sr-only"> – Slaid dikemukakan</span></span></span></a></li><li><a class="fp-tile" href="#12" data-ke-seksyen="SAK 2" title="Butiran Seksyen Audit Kewangan 2"><span class="fp-tile-head"><strong>SAK 2</strong><span data-sek-sedia="SAK 2">1/4 slaid sedia</span></span><span class="ua-chips"><span class="ua-chip" data-ua="UKM"><span class="dot st-idle" aria-hidden="true"></span>UKM<span class="sr-only"> – Belum bermula</span></span><span class="ua-chip" data-ua="UUM"><span class="dot st-idle" aria-hidden="true"></span>UUM<span class="sr-only"> – Belum bermula</span></span><span class="ua-chip" data-ua="UTHM"><span class="dot st-idle" aria-hidden="true"></span>UTHM<span class="sr-only"> – Belum bermula</span></span><span class="ua-chip" data-ua="UMK"><span class="dot st-ok" aria-hidden="true"></span>UMK<span class="sr-only"> – Selesai</span></span></span></a></li><li><a class="fp-tile" href="#12" data-ke-seksyen="SAP 1" title="Butiran Seksyen Audit Prestasi 1"><span class="fp-tile-head"><strong>SAP 1</strong><span data-sek-sedia="SAP 1">2/4 slaid sedia</span></span><span class="ua-chips"><span class="ua-chip" data-ua="UTM"><span class="dot st-info" aria-hidden="true"></span>UTM<span class="sr-only"> – Slaid dikemukakan</span></span><span class="ua-chip" data-ua="UIA"><span class="dot st-warn" aria-hidden="true"></span>UIA<span class="sr-only"> – Draf analisis</span></span><span class="ua-chip" data-ua="UMS"><span class="dot st-idle" aria-hidden="true"></span>UMS<span class="sr-only"> – Belum bermula</span></span><span class="ua-chip" data-ua="UTeM"><span class="dot st-info" aria-hidden="true"></span>UTeM<span class="sr-only"> – Slaid dikemukakan</span></span></span></a></li><li><a class="fp-tile" href="#12" data-ke-seksyen="SAP 2" title="Butiran Seksyen Audit Prestasi 2"><span class="fp-tile-head"><strong>SAP 2</strong><span data-sek-sedia="SAP 2">0/4 slaid sedia</span></span><span class="ua-chips"><span class="ua-chip" data-ua="UPM"><span class="dot st-warn" aria-hidden="true"></span>UPM<span class="sr-only"> – Draf analisis</span></span><span class="ua-chip" data-ua="USIM"><span class="dot st-warn" aria-hidden="true"></span>USIM<span class="sr-only"> – Draf analisis</span></span><span class="ua-chip" data-ua="UPSI"><span class="dot st-warn" aria-hidden="true"></span>UPSI<span class="sr-only"> – Draf analisis</span></span><span class="ua-chip" data-ua="UNISZA"><span class="dot st-warn" aria-hidden="true"></span>UNISZA<span class="sr-only"> – Draf analisis</span></span></span></a></li><li><a class="fp-tile" href="#12" data-ke-seksyen="SP" title="Butiran Seksyen Penyelarasan"><span class="fp-tile-head"><strong>SP</strong><span data-sek-sedia="SP">4/4 slaid sedia</span></span><span class="ua-chips"><span class="ua-chip" data-ua="UiTM"><span class="dot st-info" aria-hidden="true"></span>UiTM<span class="sr-only"> – Slaid dikemukakan</span></span><span class="ua-chip" data-ua="UNIMAS"><span class="dot st-info" aria-hidden="true"></span>UNIMAS<span class="sr-only"> – Slaid dikemukakan</span></span><span class="ua-chip" data-ua="UNIMAP"><span class="dot st-ok" aria-hidden="true"></span>UNIMAP<span class="sr-only"> – Selesai</span></span><span class="ua-chip" data-ua="UPNM"><span class="dot st-info" aria-hidden="true"></span>UPNM<span class="sr-only"> – Slaid dikemukakan</span></span></span></a></li></ul>
-          </div>
-          <script type="application/json" id="statusUaMeta">{"api": ["https://auditme.akmalmarvis.com/api/status-ua-awam.php", "https://uad.tail2fdc6c.ts.net/auditme/api/status-ua-awam.php"], "status": {"S": {"label": "Selesai", "kelas": "ok"}, "D": {"label": "Slaid dikemukakan", "kelas": "info"}, "A": {"label": "Draf analisis", "kelas": "warn"}, "B": {"label": "Belum bermula", "kelas": "idle"}}}</script>
-        </section>
         <!-- STATUS-RINGKAS:TAMAT -->
       </section>
 
@@ -804,7 +787,7 @@
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
             <p class="eyeline">Aliran kerja · lebih kurang 30–45 minit setiap universiti</p>
-            <h2 class="slide-title small" id="slide-3-title">Custom Gemini langkah demi langkah</h2>
+            <h2 class="slide-title small" id="slide-3-title">Aliran analisis langkah demi langkah</h2>
           </div>
           <div class="aliran" style="--n:6">
             <div class="nod" style="--i:0"><span class="bulat">🧩</span><b>Buka Skill</b><small>Use now · Carbon/Neon · High</small></div>
@@ -835,7 +818,7 @@
       <section class="slide" data-slide="4" data-nav="1. Buka Skill V9" data-group="Panduan Skill V9 (langkah demi langkah)" aria-labelledby="slide-4-title">
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
-            <p class="eyeline">Langkah 1 · Buka skill dan pilih model</p>
+            <p class="eyeline">Tahap 1 · Buka skill dan pilih model</p>
             <h2 class="slide-title small" id="slide-4-title">Buka Skill V9 dengan model paling tinggi</h2>
           </div>
           <div class="demo-dua">
@@ -871,7 +854,7 @@
       <section class="slide" data-slide="5" data-nav="2. Muat naik &amp; MULA" data-group="Panduan Skill V9 (langkah demi langkah)" aria-labelledby="slide-5-title">
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
-            <p class="eyeline">Langkah 2 · Satu sembang = satu universiti</p>
+            <p class="eyeline">Tahap 2 · Satu sembang = satu universiti</p>
             <h2 class="slide-title small" id="slide-5-title">Muat naik laporan, kemudian taip MULA</h2>
           </div>
           <div class="demo-dua">
@@ -904,7 +887,7 @@
       <section class="slide" data-slide="6" data-nav="3. Langkah 1–5 &amp; TERUSKAN" data-group="Panduan Skill V9 (langkah demi langkah)" aria-labelledby="slide-6-title">
         <div class="content-card panel pad">
           <div class="tajuk-ringkas">
-            <p class="eyeline">Langkah 3 · Taip TERUSKAN selepas setiap jawapan</p>
+            <p class="eyeline">Tahap 3 · Taip TERUSKAN selepas setiap jawapan</p>
             <h2 class="slide-title small" id="slide-6-title">Skill membimbing anda dalam 5 langkah</h2>
           </div>
           <div class="demo-dua">
@@ -987,7 +970,7 @@
               <div class="donat" style="--a:13.3%;--b:75.6%;--c:100.0%;--c1:#e0742c;--c2:#d9a520;--c3:#3f8f5f" data-tengah="45&#10;isu"></div>
               <div class="petunjuk"><span><i style="background:#e0742c"></i>Tinggi 6</span><span><i style="background:#d9a520"></i>Sederhana 28</span><span><i style="background:#3f8f5f"></i>Rendah 11</span></div></div>
             <div class="carta"><h3>④ Isu mengikut kategori</h3><div class="bar"><span title="K1 Tadbir Urus">K1 Tadbir Urus</span><i style="--w:100%;--w-warna:#1f5fad"></i><b>23</b></div><div class="bar"><span title="K2 Tiada Mandat">K2 Tiada Mandat</span><i style="--w:17%;--w-warna:#7c3aed"></i><b>4</b></div><div class="bar"><span title="K3 Kesilapan / Teknikal">K3 Kesilapan / Teknikal</span><i style="--w:4%;--w-warna:#0e9f6e"></i><b>1</b></div><div class="bar"><span title="K4 Kecuaian">K4 Kecuaian</span><i style="--w:61%;--w-warna:#d9a520"></i><b>14</b></div><div class="bar"><span title="K5 Pembaziran">K5 Pembaziran</span><i style="--w:13%;--w-warna:#e0742c"></i><b>3</b></div><div class="bar"><span title="K6 Pemborosan">K6 Pemborosan</span><i style="--w:0%;--w-warna:#c2410c"></i><b>0</b></div><div class="bar"><span title="K7 Penyelewengan">K7 Penyelewengan</span><i style="--w:0%;--w-warna:#c23b3b"></i><b>0</b></div></div>
-            <div class="carta lebar"><h3>⑤ Fokus pengurusan tertinggi</h3><ol class="senarai-fokus"><li><b>PU3-TABUNG-05</b><span>Buku vot TAKP, TAPP, TAPI tidak dikemas kini; baki tidak selaras SAGA</span><em class="pil-kecil amaran">Tinggi</em></li><li><b>PU3-TABUNG-06</b><span>Buku vot TAPPWE hanya diwujudkan Ogos 2025; baki tidak selaras SAGA</span><em class="pil-kecil amaran">Tinggi</em></li><li><b>PU4-KEWPAP-09</b><span>Peralatan Makmal Fizik RM398,998.80 tiada senarai item</span><em class="pil-kecil amaran">Tinggi</em></li><li><b>PU3-TABUNG-08</b><span>Terimaan sewaan FSTP RM521,808.00 tiada dalam TOR</span><em class="pil-kecil amaran">Tinggi</em></li><li><b>PU3-TABUNG-10</b><span>Dokumen perbelanjaan TAPPWE RM111,499.60 tiada / tidak sepadan</span><em class="pil-kecil amaran">Tinggi</em></li><li><b>PU2-KPTCAP-10</b><span>Baki dana PENJANA RM737,394.10 belum diselesaikan dengan KPT</span><em class="pil-kecil amaran">Tinggi</em></li></ol></div>
+            <div class="carta lebar"><h3>⑤ Fokus pengurusan tertinggi</h3><ol class="senarai-fokus"><li><b>PU3-TABUNG-05</b><span>Buku vot TAKP, TAPP, TAPI tidak dikemas kini; baki tidak selaras SAGA</span><em class="pil-kecil amaran">Tinggi · Skor 12</em></li><li><b>PU3-TABUNG-06</b><span>Buku vot TAPPWE hanya diwujudkan Ogos 2025; baki tidak selaras SAGA</span><em class="pil-kecil amaran">Tinggi · Skor 12</em></li><li><b>PU4-KEWPAP-09</b><span>Peralatan Makmal Fizik RM398,998.80 tiada senarai item</span><em class="pil-kecil amaran">Tinggi · Skor 12</em></li><li><b>PU3-TABUNG-08</b><span>Terimaan sewaan FSTP RM521,808.00 tiada dalam TOR</span><em class="pil-kecil amaran">Tinggi · Skor 9</em></li><li><b>PU3-TABUNG-10</b><span>Dokumen perbelanjaan TAPPWE RM111,499.60 tiada / tidak sepadan</span><em class="pil-kecil amaran">Tinggi · Skor 9</em></li><li><b>PU2-KPTCAP-10</b><span>Baki dana PENJANA RM737,394.10 belum diselesaikan dengan KPT</span><em class="pil-kecil amaran">Tinggi · Skor 9</em></li></ol></div>
           </div>
           <p class="small-note">4 laporan audit dalam UPNM (RAT 2024–2025) · Skill V9, 16 Dis 2026 · disemak dengan laporan asal.</p>
         </div>
@@ -1062,7 +1045,7 @@
             <p class="eyeline">Senarai Semak Akhir</p>
             <h2 class="slide-title small" id="slide-11-title">Pastikan peserta boleh melaksanakannya sendiri</h2>
             <p class="subtitle">Lima langkah bagi setiap universiti.</p>
-            <ul class="list"><li>Buka Skill V9: model <b>Carbon</b>, Thinking <b>High</b>.</li><li>Tukar PDF ke teks dengan <a href="penukar.html">Penukar PDF</a>, muat naik, taip <b>MULA</b>.</li><li>Taip <b>TERUSKAN</b> hingga “🎉 Analisis siap”.</li><li>Juruaudit semak: tajuk, bilangan isu, 3 rujukan m/s, semua ✅.</li><li>Taip <b>SLAID</b>; jana imej rumusan dengan JSON.</li></ul>
+            <ul class="list"><li>Buka Skill V9: model <b>Carbon</b> (atau <b>Neon</b> jika ralat), Thinking <b>High</b>.</li><li>Tukar PDF ke teks dengan <a href="penukar.html">Penukar PDF</a>, muat naik, taip <b>MULA</b>.</li><li>Taip <b>TERUSKAN</b> hingga “🎉 Analisis siap”.</li><li>Juruaudit semak: tajuk, bilangan isu, 3 rujukan m/s, semua ✅.</li><li>Taip <b>SLAID</b>; jana imej rumusan dengan JSON.</li></ul>
             <div class="actions">
               <a class="btn primary" href="https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing" target="_blank" rel="noopener">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
@@ -1087,98 +1070,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- STATUS-UA:MULA (dijana oleh tools/jana_status.py daripada data/status-ua.json; jangan sunting secara manual) -->
-      <section class="slide" data-slide="12" data-nav="Status analisis UA" data-group="Pemantauan" aria-labelledby="slide-12-title">
-        <div class="content-card panel pad status-slide">
-          <p class="eyeline">Pemantauan · <span data-asof>Kedudukan pada 4 Disember 2026</span></p>
-          <h2 class="slide-title small" id="slide-12-title">Status analisis laporan audit universiti awam</h2>
-          <p class="lead">20 UA diagihkan kepada lima seksyen, empat UA bagi setiap seksyen.</p>
-          <div class="st-overview">
-            <ul class="st-summary" aria-label="Ringkasan status 20 UA"><li class="st-sum st-ok"><b data-n="S">2</b><span>Selesai</span></li><li class="st-sum st-info"><b data-n="D">6</b><span>Slaid dikemukakan</span></li><li class="st-sum st-warn"><b data-n="A">7</b><span>Draf analisis</span></li><li class="st-sum st-idle"><b data-n="B">5</b><span>Belum bermula</span></li></ul>
-            <div class="st-bar" data-bar role="img" aria-label="Taburan status 20 UA"><span class="st-ok" style="width:10.00%"></span><span class="st-info" style="width:30.00%"></span><span class="st-warn" style="width:35.00%"></span><span class="st-idle" style="width:25.00%"></span></div>
-          </div>
-          <h3 class="block-title">Ringkasan mengikut seksyen</h3>
-          <ul class="sek-grid" aria-label="Ringkasan setiap seksyen"><li class="sek-card"><div class="sek-head"><strong>SAK 1</strong><span data-sek-sedia="SAK 1">1/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Kewangan 1</p><ul class="ua-chips"><li class="ua-chip" data-ua="UM"><span class="dot st-idle" aria-hidden="true"></span>UM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip" data-ua="USM"><span class="dot st-warn" aria-hidden="true"></span>USM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip" data-ua="UMPSA"><span class="dot st-warn" aria-hidden="true"></span>UMPSA<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip" data-ua="UMT"><span class="dot st-info" aria-hidden="true"></span>UMT<span class="sr-only"> – Slaid dikemukakan</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Utara</p></li><li class="sek-card"><div class="sek-head"><strong>SAK 2</strong><span data-sek-sedia="SAK 2">1/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Kewangan 2</p><ul class="ua-chips"><li class="ua-chip" data-ua="UKM"><span class="dot st-idle" aria-hidden="true"></span>UKM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip" data-ua="UUM"><span class="dot st-idle" aria-hidden="true"></span>UUM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip" data-ua="UTHM"><span class="dot st-idle" aria-hidden="true"></span>UTHM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip" data-ua="UMK"><span class="dot st-ok" aria-hidden="true"></span>UMK<span class="sr-only"> – Selesai</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Sabah</p></li><li class="sek-card"><div class="sek-head"><strong>SAP 1</strong><span data-sek-sedia="SAP 1">2/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Prestasi 1</p><ul class="ua-chips"><li class="ua-chip" data-ua="UTM"><span class="dot st-info" aria-hidden="true"></span>UTM<span class="sr-only"> – Slaid dikemukakan</span></li><li class="ua-chip" data-ua="UIA"><span class="dot st-warn" aria-hidden="true"></span>UIA<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip" data-ua="UMS"><span class="dot st-idle" aria-hidden="true"></span>UMS<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip" data-ua="UTeM"><span class="dot st-info" aria-hidden="true"></span>UTeM<span class="sr-only"> – Slaid dikemukakan</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Sarawak</p></li><li class="sek-card"><div class="sek-head"><strong>SAP 2</strong><span data-sek-sedia="SAP 2">0/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Prestasi 2</p><ul class="ua-chips"><li class="ua-chip" data-ua="UPM"><span class="dot st-warn" aria-hidden="true"></span>UPM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip" data-ua="USIM"><span class="dot st-warn" aria-hidden="true"></span>USIM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip" data-ua="UPSI"><span class="dot st-warn" aria-hidden="true"></span>UPSI<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip" data-ua="UNISZA"><span class="dot st-warn" aria-hidden="true"></span>UNISZA<span class="sr-only"> – Draf analisis</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Timur</p></li><li class="sek-card"><div class="sek-head"><strong>SP</strong><span data-sek-sedia="SP">4/4 slaid sedia</span></div><p class="sek-name">Seksyen Penyelarasan</p><ul class="ua-chips"><li class="ua-chip" data-ua="UiTM"><span class="dot st-info" aria-hidden="true"></span>UiTM<span class="sr-only"> – Slaid dikemukakan</span></li><li class="ua-chip" data-ua="UNIMAS"><span class="dot st-info" aria-hidden="true"></span>UNIMAS<span class="sr-only"> – Slaid dikemukakan</span></li><li class="ua-chip" data-ua="UNIMAP"><span class="dot st-ok" aria-hidden="true"></span>UNIMAP<span class="sr-only"> – Selesai</span></li><li class="ua-chip" data-ua="UPNM"><span class="dot st-info" aria-hidden="true"></span>UPNM<span class="sr-only"> – Slaid dikemukakan</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Tengah dan Selatan</p></li></ul>
-          <div class="callout">JKA 3/2026: analisis UNIMAP (SP), UTeM (SAP 1), UMT (SAK 1) dan UMK (SAK 2) dikeluarkan daripada agenda semasa Pra-JKA (30.9.2026) dan dibawa ke JKA 4/2026. Senarai tajuk JKA 4/2026 bertarikh 2.12.2026 belum memasukkan analisis UA dan perlu disahkan.</div>
-          <div class="table-head">
-            <h3 class="block-title">Butiran setiap UA</h3>
-            <div class="chip-row" role="group" aria-label="Tapis mengikut seksyen"><button class="chip-btn is-on" type="button" data-tapis="semua">Semua</button><button class="chip-btn" type="button" data-tapis="SAK 1">SAK 1</button><button class="chip-btn" type="button" data-tapis="SAK 2">SAK 2</button><button class="chip-btn" type="button" data-tapis="SAP 1">SAP 1</button><button class="chip-btn" type="button" data-tapis="SAP 2">SAP 2</button><button class="chip-btn" type="button" data-tapis="SP">SP</button></div>
-          </div>
-          <div class="status-wrap" role="region" aria-label="Jadual status setiap UA" tabindex="0">
-            <table class="status-table">
-              <thead><tr><th scope="col">Seksyen</th><th scope="col">UA</th><th scope="col">Laporan PA 2025</th><th scope="col">Slaid analisis pasukan</th><th scope="col">Analisis AI (Akmal)</th><th scope="col">Analisis perolehan</th><th scope="col">Status</th><th scope="col">Tindakan seterusnya</th></tr></thead>
-              <tbody><tr data-ua="UM" data-seksyen="SAK 1" data-status="B"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UM</span></th><td data-label="Laporan PA 2025"><span>Diterima (pautan muat naik)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-ua="USM" data-seksyen="SAK 1" data-status="A"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>USM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/USM%20-%20SAK%201" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/USM%20-%20SAK%201" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/USM%20-%20SAK%201" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-ua="UMPSA" data-seksyen="SAK 1" data-status="A"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UMPSA</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UMPSA%20-%20SAK%201" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMPSA%20-%20SAK%201" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UMPSA%20-%20SAK%201" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-ua="UMT" data-seksyen="SAK 1" data-status="D"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UMT</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UMT%20-%20SAK%201" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUMT%20-%20SAK%201%2FTemplat%20Ringkasan%20Analisis%20PA%20UA_UMT.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UMT%20-%20SAK%201" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMT%20-%20SAK%201" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UMT%20-%20SAK%201" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-ua="UKM" data-seksyen="SAK 2" data-status="B"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UKM</span></th><td data-label="Laporan PA 2025"><span>Diterima (Laporan Kemajuan)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-ua="UUM" data-seksyen="SAK 2" data-status="B"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UUM</span></th><td data-label="Laporan PA 2025"><span>Diterima (Laporan Kemajuan)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-ua="UTHM" data-seksyen="SAK 2" data-status="B"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UTHM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UTHM%20-%20SAK%202" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-ua="UMK" data-seksyen="SAK 2" data-status="S"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UMK</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UMK%20-%20SAK%202" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUMK%20-%20SAK%202%2FTemplat%20Ringkasan%20Analisis%20PA%20UMK.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UMK%20-%20SAK%202" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMK%20-%20SAK%202" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UMK%20-%20SAK%202" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-ok">Selesai</span></span></td><td data-label="Tindakan seterusnya"><span>Sedia dibentangkan</span></td></tr><tr data-ua="UTM" data-seksyen="SAP 1" data-status="D"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UTM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UTM%20-%20SAP%201" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUTM%20-%20SAP%201%2FRINGKASAN%20LAPORAN%20PENGAUDITAN%20PEJABAT%20AUDIT%20DALAM%20UTM%20-%20Latest.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UTM%20-%20SAP%201" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UTM%20-%20SAP%201" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UTM%20-%20SAP%201" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-ua="UIA" data-seksyen="SAP 1" data-status="A"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UIA</span></th><td data-label="Laporan PA 2025"><span>Diterima (16 Jun 2026) · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UIA%20-%20SAP%201" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UIA%20-%20SAP%201" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan analisis penuh dan slaid</span></td></tr><tr data-ua="UMS" data-seksyen="SAP 1" data-status="B"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UMS</span></th><td data-label="Laporan PA 2025"><span>Belum dikesan</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Dapatkan laporan PA daripada UMS</span></td></tr><tr data-ua="UTeM" data-seksyen="SAP 1" data-status="D"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UTeM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UTeM%20-%20SAP%201" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUTeM%20-%20SAP%201%2FRINGKASAN%20LAPORAN%20PENGAUDITAN%20PEJABAT%20AUDIT%20DALAM%20UTeM.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UTeM%20-%20SAP%201" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UTeM%20-%20SAP%201" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UTeM%20-%20SAP%201" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-ua="UPM" data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UPM</span></th><td data-label="Laporan PA 2025"><span>Diterima (pautan muat naik) · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UPM%20-%20SAP%202" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UPM%20-%20SAP%202" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Kemas kini analisis bagi tahun 2025</span></td></tr><tr data-ua="USIM" data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>USIM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/USIM%20-%20SAP%202" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/USIM%20-%20SAP%202" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/USIM%20-%20SAP%202" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-ua="UPSI" data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UPSI</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UPSI%20-%20SAP%202" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UPSI%20-%20SAP%202" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-ua="UNISZA" data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UNISZA</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UNISZA%20-%20SAP%202" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UNISZA%20-%20SAP%202" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan analisis penuh dan slaid</span></td></tr><tr data-ua="UiTM" data-seksyen="SP" data-status="D"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UiTM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UiTM%20-%20SP" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUiTM%20-%20SP%2FSemakan%20Gem%20V7%20%28Dis%202026%29%2FUiTM%20-%20Ringkasan%20Analisis%20PA%20V7.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UiTM%20-%20SP" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UiTM%20-%20SP" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-ua="UNIMAS" data-seksyen="SP" data-status="D"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UNIMAS</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UNIMAS%20-%20SP" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUNIMAS%20-%20SP%2FSemakan%20Gem%20V7%20%28Dis%202026%29%2FUNIMAS%20-%20Ringkasan%20Analisis%20PA%20V7.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UNIMAS%20-%20SP" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UNIMAS%20-%20SP" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UNIMAS%20-%20SP" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Sahkan dek V7 (Dis 2026) sebelum JKA</span></td></tr><tr data-ua="UNIMAP" data-seksyen="SP" data-status="S"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UNIMAP</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UNIMAP%20-%20SP" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUNIMAP%20-%20SP%2FSemakan%20Gem%20V7%20%28Dis%202026%29%2FUNIMAP%20-%20Ringkasan%20Analisis%20PA%20V7.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UNIMAP%20-%20SP" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UNIMAP%20-%20SP" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UNIMAP%20-%20SP" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-ok">Selesai</span></span></td><td data-label="Tindakan seterusnya"><span>Sedia dibentangkan</span></td></tr><tr data-ua="UPNM" data-seksyen="SP" data-status="D"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UPNM</span></th><td data-label="Laporan PA 2025"><span>Diterima · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29/UPNM%20-%20SP" target="_blank" rel="noopener">Laporan sumber</a></span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/Doc.aspx?sourcedoc=%2Fpersonal%2Fnurakmal_mohe_gov_my%2FDocuments%2F3.%20Akmal%20Analisis%20UA%2F4.%20Analisis%20Pasukan%20Seksyen%2FUPNM%20-%20SP%2FSemakan%20Gem%20V7%20%28Dis%202026%29%2FUPNM%20-%20Ringkasan%20Analisis%20PA%20V7.pptx&amp;action=view" target="_blank" rel="noopener">Lihat slaid</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen/UPNM%20-%20SP" target="_blank" rel="noopener">Folder</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UPNM%20-%20SP" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA/UPNM%20-%20SP" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Sahkan dek V7 (Dis 2026) sebelum JKA</span></td></tr></tbody>
-            </table>
-          </div>
-          <div class="info-grid">
-            <div class="info-box">
-              <h3 class="block-title">Maksud status</h3>
-              <ul class="status-def"><li><span class="st st-ok">Selesai</span><span>Slaid muktamad dan ditanda selesai dalam Laporan Kemajuan Kerja.</span></li><li><span class="st st-info">Slaid dikemukakan</span><span>Slaid analisis pasukan sudah ada tetapi belum dibentangkan.</span></li><li><span class="st st-warn">Draf analisis</span><span>Ada analisis AI atau analisis perolehan, tetapi belum ada slaid pasukan.</span></li><li><span class="st st-idle">Belum bermula</span><span>Belum ada hasil analisis yang dikesan.</span></li></ul>
-            </div>
-            <div class="info-box">
-              <h3 class="block-title">Log kemas kini</h3>
-              <ul class="log-list"><li><b>3 Disember 2026</b><span>Laman status diwujudkan. Kedudukan awal: 2 Selesai, 5 Slaid dikemukakan, 8 Draf analisis, 5 Belum bermula.</span></li><li><b>4 Disember 2026</b><span>SP: analisis UiTM, UNIMAS, UNIMAP dan UPNM disemak semula ikut laporan sumber dan Gem V7 (241, 104, 125 dan 44 penemuan). Dek V7 dan rumusan Canva disimpan dalam subfolder Semakan Gem V7 (Dis 2026) bagi setiap UA. Status kekal sehingga dek disahkan dan dimaklumkan.</span></li><li><b>4 Disember 2026</b><span>Folder OneDrive &quot;3. Akmal Analisis UA&quot; disusun semula kepada enam kategori dan folder setiap UA dinamakan &quot;UA - SEKSYEN&quot; (cth. UNIMAP - SP). Kategori baharu 2. Laporan Audit Dalam UA (Sumber) memuatkan laporan asal 16 UA; UM, UKM, UUM dan UMS belum ada laporan sumber.</span></li><li><b>4 Disember 2026</b><span>SP: output Gem V7 dan dek V7 UiTM, UNIMAS, UNIMAP dan UPNM dihantar ke AuditMe (Analisis UA) dan lulus semakan automatik; penemuan dimasukkan terus ke Pengurusan Analisis (241, 104, 125 dan 44). UiTM naik ke Slaid dikemukakan. Laman ini membaca status langsung daripada AuditMe.</span></li></ul>
-              <p class="small-note">Cara melaporkan kemajuan diterangkan dalam <a href="#13">slaid 13</a>.</p>
-            </div>
-          </div>
-          <h3 class="block-title">Folder rujukan</h3>
-          <p class="small-note">Sumber status: e-mel UAD, Laporan Kemajuan Kerja Bil. 5/2026, folder pasukan seksyen, folder laporan PA dan kumpulan WhatsApp UAD. Semua pautan memerlukan log masuk MyGovUC.</p>
-          <div class="actions folder-actions" aria-label="Folder kategori Analisis UA"><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/1.%20Rujukan%20dan%20Panduan" target="_blank" rel="noopener">1. Rujukan dan Panduan</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Laporan%20Audit%20Dalam%20UA%20%28Sumber%29" target="_blank" rel="noopener">2. Laporan Audit Dalam UA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Custom%20Gemini%20%28Akmal%29" target="_blank" rel="noopener">3. Analisis AI (Akmal)</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Analisis%20Pasukan%20Seksyen" target="_blank" rel="noopener">4. Analisis Pasukan Seksyen</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Slaid%20Pembentangan%20JKA" target="_blank" rel="noopener">5. Slaid Pembentangan JKA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/6.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">6. Analisis Perolehan UA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/5.%20Akmal%20Dokumen%20Kerja/13.%20Pemantauan%20Kerja%20Encik%20Hazree" target="_blank" rel="noopener">Hasil kerja En. Hazree</a></div>
-        </div>
-      </section>
-      <!-- STATUS-UA:TAMAT -->
-      <section class="slide" data-slide="13" data-nav="Cara lapor kemajuan" data-group="Pemantauan" aria-labelledby="slide-13-title">
-        <div class="content-card panel pad">
-          <p class="eyeline">Pemantauan · Mekanisme kemas kini</p>
-          <h2 class="slide-title small" id="slide-13-title">Cara melaporkan kemajuan analisis UA</h2>
-          <p class="lead">Empat langkah supaya status slaid 12 sentiasa terkini.</p>
-          <ol class="steps">
-            <li class="step"><h3>Simpan hasil kerja</h3><p>Simpan dalam folder UA: <b>SEKSYEN - UA - perihal</b>.</p><span class="who">Pasukan seksyen</span></li>
-            <li class="step"><h3>Hantar e-mel kemas kini</h3><p>Satu e-mel setiap UA, tajuk <b>[STATUS UA]</b>.</p><span class="who">Pasukan seksyen</span></li>
-            <li class="step"><h3>Semak dan kemas kini</h3><p>Setiap Jumaat, Penyelaras semak bukti dan kemas kini.</p><span class="who">Penyelaras (UAD)</span></li>
-            <li class="step"><h3>Rujuk status terkini</h3><p>Rujuk slaid 12 untuk kedudukan terkini.</p><span class="who">Semua warga UAD</span></li>
-          </ol>
-          <div class="mech-grid">
-            <div>
-              <h3 class="block-title">Templat e-mel kemas kini</h3>
-              <div class="prompt-box">
-                <div class="prompt-top"><span>Tajuk: [STATUS UA] Seksyen – UA – Status terkini</span><button class="btn" type="button" data-copy-target="status-email-template">Salin templat</button></div>
-                <pre id="status-email-template" tabindex="0">Seksyen: (SAK 1 / SAK 2 / SAP 1 / SAP 2 / SP)
-UA:
-Status terkini: (Belum bermula / Draf analisis / Slaid dikemukakan / Selesai)
-Pautan hasil: (pautan fail atau folder OneDrive)
-Tindakan seterusnya:
-Tarikh sasaran:
-Isu atau halangan: (jika ada)</pre>
-              </div>
-            </div>
-            <div>
-              <h3 class="block-title">Bukti bagi setiap status</h3>
-              <div class="status-wrap">
-                <table class="rule-table">
-                  <thead><tr><th scope="col">Status</th><th scope="col">Bukti yang diperlukan</th></tr></thead>
-                  <tbody>
-                    <tr><td><span class="st st-idle">Belum bermula</span></td><td>Laporan PA diterima; tiada analisis.</td></tr>
-                    <tr><td><span class="st st-warn">Draf analisis</span></td><td>Hasil Skill V9 disimpan dalam folder.</td></tr>
-                    <tr><td><span class="st st-info">Slaid dikemukakan</span></td><td>Slaid pasukan dalam folder + e-mel.</td></tr>
-                    <tr><td><span class="st st-ok">Selesai</span></td><td>Slaid muktamad / dibentang.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="actions">
-                <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nurakmal%40mohe.gov.my&amp;su=%5BSTATUS%20UA%5D%20Seksyen%20%E2%80%93%20UA%20%E2%80%93%20Status%20terkini&amp;body=Seksyen%3A%20%28SAK%201%20/%20SAK%202%20/%20SAP%201%20/%20SAP%202%20/%20SP%29%0AUA%3A%0AStatus%20terkini%3A%20%28Belum%20bermula%20/%20Draf%20analisis%20/%20Slaid%20dikemukakan%20/%20Selesai%29%0APautan%20hasil%3A%20%28pautan%20fail%20atau%20folder%20OneDrive%29%0ATindakan%20seterusnya%3A%0ATarikh%20sasaran%3A%0AIsu%20atau%20halangan%3A%20%28jika%20ada%29%0A" target="_blank" rel="noopener">Tulis e-mel di Gmail</a>
-                <a class="btn" href="#12">Lihat status terkini</a>
-              </div>
-              <p class="small-note">Gmail dibuka dengan templat. Guna akaun @mohe.gov.my.</p>
-            </div>
-          </div>
-          <details class="guidance">
-            <summary>Untuk Penyelaras: arahan kemas kini kepada Claude</summary>
-            <div class="guidance-body"><p>Taip <b>/kemas-kini-status-ua</b> dalam Claude Code. Claude akan:</p><ul><li>mencari e-mel [STATUS UA] sejak kemas kini terakhir;</li><li>menyemak folder Analisis UA, folder LAPORAN UA dan Laporan Kemajuan Kerja;</li><li>mengemas kini status, tarikh kedudukan dan log;</li><li>menguji dan menerbitkan laman, kemudian melaporkan perubahan.</li></ul><p>Status hanya dinaikkan apabila buktinya ditemui.</p></div>
-          </details>
         </div>
       </section>
     </main>
@@ -1257,95 +1148,6 @@ Isu atau halangan: (jika ada)</pre>
     menuBtn?.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
     navBackdrop?.addEventListener("click", () => setNav(false));
 
-    document.querySelectorAll("[data-tapis]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const kod = chip.dataset.tapis;
-        document.querySelectorAll("[data-tapis]").forEach((c) => c.classList.toggle("is-on", c === chip));
-        document.querySelectorAll(".status-table tbody tr").forEach((row) => {
-          row.hidden = kod !== "semua" && row.dataset.seksyen !== kod;
-        });
-      });
-    });
-    document.querySelectorAll("[data-ke-seksyen]").forEach((tile) => {
-      tile.addEventListener("click", () => {
-        document.querySelector(`[data-tapis="${CSS.escape(tile.dataset.keSeksyen)}"]`)?.click();
-      });
-    });
-
-    // Status langsung daripada AuditMe (status sahaja). Jika API tidak dapat dicapai, data statik kekal.
-    (() => {
-      const metaEl = document.getElementById("statusUaMeta");
-      if (!metaEl || !window.fetch) return;
-      const meta = JSON.parse(metaEl.textContent);
-      const bulan = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
-      const tarikh = (s) => {
-        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
-        return m ? `${Number(m[3])} ${bulan[Number(m[2]) - 1]} ${m[1]}` : "";
-      };
-      const ambil = async (url) => {
-        const kawal = new AbortController();
-        const pemasa = setTimeout(() => kawal.abort(), 6000);
-        try {
-          const r = await fetch(url, { signal: kawal.signal, credentials: "omit", cache: "no-store" });
-          if (!r.ok) throw new Error(String(r.status));
-          return await r.json();
-        } finally {
-          clearTimeout(pemasa);
-        }
-      };
-      const sah = (d) => {
-        if (!d || d.ok !== true || !Array.isArray(d.seksyen)) return false;
-        const ua = d.seksyen.flatMap((s) => (Array.isArray(s.ua) ? s.ua : []));
-        return ua.length === 20 && ua.every((u) => u && meta.status[u.status]
-          && document.querySelector(`[data-ua="${CSS.escape(String(u.kod))}"]`));
-      };
-      const lukis = (d) => {
-        const kira = { S: 0, D: 0, A: 0, B: 0 };
-        d.seksyen.forEach((s) => {
-          let sedia = 0;
-          s.ua.forEach((u) => {
-            const st = meta.status[u.status];
-            kira[u.status] += 1;
-            if (u.status === "S" || u.status === "D") sedia += 1;
-            document.querySelectorAll(`[data-ua="${CSS.escape(String(u.kod))}"]`).forEach((el) => {
-              el.dataset.status = u.status;
-              const dot = el.querySelector(".dot");
-              if (dot) dot.className = `dot st-${st.kelas}`;
-              const sr = el.querySelector(".sr-only");
-              if (sr) sr.textContent = ` – ${st.label}`;
-              const pil = el.querySelector('[data-label="Status"] .st');
-              if (pil) { pil.className = `st st-${st.kelas}`; pil.textContent = st.label; }
-              const tindakan = el.querySelector('[data-label="Tindakan seterusnya"] > span');
-              if (tindakan && u.tindakan) tindakan.textContent = u.tindakan;
-            });
-          });
-          document.querySelectorAll(`[data-sek-sedia="${CSS.escape(String(s.kod))}"]`).forEach((el) => {
-            el.textContent = `${sedia}/${s.ua.length} slaid sedia`;
-          });
-        });
-        document.querySelectorAll("[data-n]").forEach((el) => { el.textContent = String(kira[el.dataset.n] ?? 0); });
-        document.querySelectorAll("[data-bar]").forEach((bar) => {
-          bar.replaceChildren(...["S", "D", "A", "B"].filter((k) => kira[k]).map((k) => {
-            const span = document.createElement("span");
-            span.className = `st-${meta.status[k].kelas}`;
-            span.style.width = `${(kira[k] * 5).toFixed(2)}%`;
-            return span;
-          }));
-        });
-        const t = tarikh(d.kedudukanPada);
-        if (t) document.querySelectorAll("[data-asof]").forEach((el) => { el.textContent = `Kemas kini terakhir ${t}`; });
-        document.querySelectorAll("[data-sumber]").forEach((el) => { el.hidden = false; });
-      };
-      (async () => {
-        for (const url of meta.api) {
-          try {
-            const d = await ambil(url);
-            if (sah(d)) { lukis(d); return; }
-          } catch (_) { /* cuba sumber seterusnya */ }
-        }
-      })();
-    })();
-
     function clampSlide(value) {
       const parsed = Number.parseInt(value, 10);
       if (Number.isNaN(parsed)) return 0;
@@ -1381,7 +1183,7 @@ Isu atau halangan: (jika ada)</pre>
       nextBtn.disabled = current === slides.length - 1;
       prevLabel.textContent = current > 0 ? navLabel(slides[current - 1], current - 1) : "";
       nextLabel.textContent = current < slides.length - 1 ? navLabel(slides[current + 1], current + 1) : "";
-      document.title = `${slideNumber} / ${slides.length} — Skill V8 — Analisis Laporan Audit`;
+      document.title = `${slideNumber} / ${slides.length} — Analisis Universiti Awam`;
       window.scrollTo(0, 0);
     }
 
@@ -1672,7 +1474,7 @@ Isu atau halangan: (jika ada)</pre>
   </script>
   <script>
     // Muat slaid ke skrin: besarkan slaid yang lengang, kecilkan sedikit slaid yang melimpah (CSS zoom).
-    // Tidak digunakan pada slaid demo (sudah ikut tinggi skrin), slaid 12 (jadual panjang) dan skrin kecil.
+    // Tidak digunakan pada slaid demo (sudah ikut tinggi skrin) dan skrin kecil.
     (() => {
       const deck = document.querySelector(".deck");
       const kaki = document.querySelector(".deck-controls");
@@ -1683,7 +1485,7 @@ Isu atau halangan: (jika ada)</pre>
         const s = document.querySelector(".slide.is-active");
         document.querySelectorAll(".slide").forEach((x) => { if (x !== s) { x.style.zoom = ""; x.style.maxWidth = ""; } });
         if (!s) return;
-        if (s.querySelector("[data-demo]") || s.dataset.slide === "12" || innerWidth < 1000 || innerHeight < 560 || matchMedia("print").matches) { s.style.zoom = ""; s.style.maxWidth = ""; const n = kaki.querySelector(".control-group"); if (n) n.style.maxWidth = ""; return; }
+        if (s.querySelector("[data-demo]") || innerWidth < 1000 || innerHeight < 560 || matchMedia("print").matches) { s.style.zoom = ""; s.style.maxWidth = ""; const n = kaki.querySelector(".control-group"); if (n) n.style.maxWidth = ""; return; }
         const gaya = getComputedStyle(deck);
         const lebar = deck.clientWidth - parseFloat(gaya.paddingLeft) - parseFloat(gaya.paddingRight);
         const atas = deck.getBoundingClientRect().top + scrollY + parseFloat(gaya.paddingTop);

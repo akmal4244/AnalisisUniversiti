@@ -1,6 +1,6 @@
-# V2CustomGeminiAUD — Latihan Skill V9 Analisis Laporan Audit
+# Analisis Universiti Awam (V2CustomGeminiAUD)
 
-Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan universiti awam dengan **Gemini Skill V9**. 13 slaid statik: aliran kerja beranimasi, demo tangkapan skrin langkah demi langkah, contoh sebenar UPNM, tanggungjawab juruaudit, dan status 20 UA.
+Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan universiti awam dengan **Gemini Skill V9**. 11 slaid statik: aliran kerja beranimasi, demo tangkapan skrin langkah demi langkah, contoh sebenar UPNM dan tanggungjawab juruaudit. Slaid Pemantauan (status 20 UA, cara lapor kemajuan) dibuang buat sementara pada 16 Dis 2026; boleh dipulihkan daripada sejarah git (commit 024f973).
 
 **Laman:** https://akmal4244.github.io/V2CustomGeminiAUD/#1
 
@@ -44,7 +44,9 @@ Workflow `.github/workflows/pages.yml` menjalankan semakan kemudian menerbitkan 
 
 Jangan terbitkan laporan audit sebenar, maklumat akses, token atau kata laluan. Hasil skill ialah draf bantuan AI untuk semakan juruaudit.
 
-## Kemas kini status analisis UA (slaid 12)
+## Kemas kini status analisis UA (DIGANTUNG sejak 16 Dis 2026)
+
+> Slaid 12–13 dan jalur status di slaid 1 telah dibuang. `tools/jana_status.py` dan `/kemas-kini-status-ua` tidak boleh dijalankan sehingga slaid dipulihkan daripada commit 024f973. Maklumat di bawah untuk rujukan semasa pemulihan.
 
 Data status disimpan dalam `data/status-ua.json` (kedudukan, status setiap UA dan log). Slaid 12 dijana semula daripada data ini:
 

@@ -39,7 +39,7 @@ class Site(HTMLParser):
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 p = Site()
 p.feed(html)
-assert p.slides == [str(n) for n in range(1, 14)], p.slides
+assert p.slides == [str(n) for n in range(1, 12)], p.slides
 assert not [k for k, v in Counter(p.ids).items() if v > 1], "Duplicate HTML IDs"
 assert set(p.copy_targets) <= set(p.ids), "Missing clipboard target"
 assert {"gem-link", "prompt-mula"} <= set(p.copy_targets)
@@ -54,7 +54,7 @@ for legacy in ("1gVfBexcoz7m6RuwtzZM26kSmME-b7gld", "1trtwrsFdttS8hysOqr8NTfcGOa
 assert p.urls.count(SKILL_URL) >= 4, "Slides 1, 3, 4 and 11 must open the shared V9 skill"
 assert re.search(r'<pre\b[^>]*id="gem-link"[^>]*>' + re.escape(SKILL_URL) + r'</pre>', html), "Copied skill URL differs"
 assert re.search(r'<pre\b[^>]*id="prompt-mula"[^>]*>MULA</pre>', html)
-assert "Custom Gemini V9: Analisis Laporan Audit" in text and "Buka Skill V9" in text
+assert "Analisis Universiti Awam" in text and "Buka Skill V9" in text and "Custom Gemini V9" not in text
 assert "V8" not in re.sub(r"Panduan_Analisis_UA_V8\.md|Gem V7|Skill V8", "", text), "Stale V8 wording"
 assert not re.search(r'<details\b[^>]*id="gem-downloads"[^>]*\bopen\b', html), "Optional downloads must start collapsed"
 assert not re.search(r"Rendah\s*[:=(]?\s*1\s*[-–]\s*3\b", text), "Wrong Low band"
@@ -111,7 +111,9 @@ assert [c["kod"] for c in image["taburan_7_kategori"]] == [f"K{i}" for i in rang
 
 sections = {int(n): body for n, body in re.findall(r'<section\b[^>]*data-slide="(\d+)"[^>]*>(.*?)</section>', html, re.S)}
 assert "Kenapa Skill, bukan Gem?" in sections[2]
-assert "Custom Gemini langkah demi langkah" in sections[3]
+assert "Aliran analisis langkah demi langkah" in sections[3]
+assert not re.search(r"Skill V[1-8]|Custom Gemini V", re.sub(r"<style.*?</style>", "", html, flags=re.S)), "Nama atau versi lama"
+assert "STATUS-UA" not in html and 'href="#12"' not in html, "Slaid Pemantauan telah dibuang"
 assert 'href="penukar.html"' in html and (ROOT / "penukar.html").is_file()
 assert "Buat rumusan visual menggunakan Gemini Image" in sections[10] and "sembang Gemini baharu" in sections[10]
 template_url = "https://docs.google.com/presentation/d/1qAY56GkkvYxQsKS5fhZaSlzfs1uqvOBn/edit?usp=sharing&ouid=105726279532383248637&rtpof=true&sd=true"
