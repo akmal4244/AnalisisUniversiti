@@ -1,39 +1,37 @@
-# V2CustomGeminiAUD — Latihan Custom Gemini V8
+# V2CustomGeminiAUD — Latihan Skill V9 Analisis Laporan Audit
 
-Laman latihan Custom Gemini untuk Analisis Laporan Audit Universiti, kini **V8**: satu Gemini Skill berpandu 5 langkah untuk pegawai bukan teknikal. Tiada prompt panjang; pengguna hanya muat naik laporan, taip `MULA`, kemudian `TERUSKAN`. HTML/CSS/JavaScript statik, 13 slaid.
+Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan universiti awam dengan **Gemini Skill V9**. 13 slaid statik: aliran kerja beranimasi, demo tangkapan skrin langkah demi langkah, contoh sebenar UPNM, tanggungjawab juruaudit, dan status 20 UA.
 
 **Laman:** https://akmal4244.github.io/V2CustomGeminiAUD/#1
 
-## Mulakan analisis (V8)
+## Kenapa Skill, bukan Gem
 
-1. Buka [Skill V8 `analisis-universiti-v8`](https://gemini.google.com/customize/skills/d/1trtwrsFdttS8hysOqr8NTfcGOal5ypMb?usp=sharing) dengan akaun @mohe.gov.my dan klik Add (sekali sahaja).
-2. Muat naik semua laporan audit bagi satu universiti, taip `MULA`.
-3. Ikut 5 langkah dalam sembang; taip `TERUSKAN` setiap kali diminta:
-   1. Semak dokumen dan tajuk pengauditan (Kod Tajuk).
-   2. Senarai isu audit: ID `PU[n]-[KOD]-[NN]`, kategori K1–K7, Kemungkinan x Impak, tahap risiko, **rujukan m/s**.
-   3. Isu berulang (dengan matriks ✔️ untuk slaid), ringkasan kategori dan tahap risiko keseluruhan.
-   4. Fokus pengurusan, semakan konsistensi penarafan, rumusan 3 ayat.
-   5. JSON imej rumusan (sudah diisi) dan jadual Semakan Automatik.
-4. Semak: semua ✅, dan sahkan 3 rujukan m/s secara rawak dengan laporan asal.
-5. Salin JSON ke sembang Gemini baharu → Buat imej (16:9). Taip `SLAID` untuk susunan templat slaid.
+- Google memindahkan Gem kepada Skill; di akaun peribadi Gem kini baca sahaja.
+- Skill = satu pakej (arahan + fail panduan). Pemilik kemas kini sekali; semua pengguna yang memasang terus dapat versi terkini.
+- Pengguna hanya taip `MULA` dan `TERUSKAN`; tiada prompt panjang.
 
-Skill V8 dimiliki akaun nurakmal@mohe.gov.my dan dikongsi kepada organisasi MyGovUC (Viewer). Laman tidak memuat naik laporan pengguna. Contoh latihan ialah sintetik.
+## Mulakan analisis (V9)
 
-## Logik V8 (ringkas)
+1. Kali pertama: buka [Skill V9 `analisis-universiti-v9`](https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing) dengan akaun @mohe.gov.my → **Add skill** → **Add**.
+2. Gemini → Skills → `analisis-universiti-v9` → **Use now**. Model **Carbon + High**; jika ralat berulang atau kuota habis, **Neon + High**.
+3. Tukar PDF laporan satu universiti kepada teks dengan [Penukar PDF](https://akmal4244.github.io/V2CustomGeminiAUD/penukar.html) (dalam pelayar sahaja), muat naik fail `.txt`, taip `MULA`.
+4. Taip `TERUSKAN` selepas setiap jawapan: Langkah 1 tajuk → Langkah 2 satu tajuk setiap jawapan (Jadual D0 liputan para + Jadual D) → Langkah 3 isu berulang → Langkah 4 isu ikut kategori → Langkah 5 fokus pengurusan tertinggi, JSON imej, Semakan Automatik.
+5. Jika keluar ralat: klik **Try again**. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
+6. Juruaudit semak: bilangan tajuk, Jadual D0 (tiada para tertinggal), sekurang-kurangnya 3 rujukan m/s dengan laporan asal, semua ✅. Tulis pembetulan terus kepada skill jika ada isu tertinggal.
+7. Taip `SLAID`: tajuk pengauditan → isu berulang → isu ikut pengauditan → isu ikut kategori → fokus pengurusan tertinggi.
 
-- Kategori: K1 Tadbir Urus, K2 Tiada Mandat, K3 Kesilapan / Isu Teknikal, K4 Kecuaian, K5 Pembaziran, K6 Pemborosan, K7 Penyelewengan / Ketirisan. Sifat isu dahulu (K7 → K2 → K5 → K6), kemudian punca (K4 / K3 / K1). Tiada K8; "Belum dikelaskan" jika bukti tidak cukup.
-- Skor = Kemungkinan (1–4) x Impak (1–4). Rendah 1–4, Sederhana 5–8, Tinggi 9–12, Kritikal 13–16.
-- Keseluruhan: SEPARA jika ada isu belum lengkap → KRITIKAL jika ada Kritikal → TINGGI jika Tinggi ≥ 33.3% → SEDERHANA jika 10%–33.3% atau isu berulang merentas tahun → RENDAH.
-- Fokus pengurusan disusun: skor tertinggi → K7/K2 → isu berulang → nilai RM terbesar.
+Skill V9 dimiliki akaun akmal4244@gmail.com (dikongsi melalui pautan, lihat sahaja); analisis dijalankan dalam akaun MyGovUC. Arahan penuh: [downloads/Arahan_Skill_V9.txt](downloads/Arahan_Skill_V9.txt).
 
-## Muat turun
+## Ujian sebenar (16 Dis 2026, UPNM, 4 laporan, 211 halaman)
 
-- [Arahan Skill V8 (.txt)](downloads/Arahan_Skill_V8.txt)
-- [Panduan K1–K7, rubrik risiko dan templat JSON imej V8 (.md)](downloads/Panduan_Analisis_UA_V8.md)
-- [Contoh laporan sintetik untuk latihan (.txt)](downloads/Contoh_Laporan_Sintetik_V8.txt)
-- [Matriks risiko 4×4 (.pdf)](downloads/Markah_Risiko_4x4.pdf)
+- PDF terus: ralat atau format skill diabaikan. Teks `.txt` dari penukar: format dipatuhi.
+- Hasil: 45 isu (PSTRAT 10, KPTCAP 11, TABUNG 11, KEWPAP 13); 8 isu berulang; K1 23, K2 4, K3 1, K4 14, K5 3; Tinggi 6, Sederhana 28, Rendah 11 → SEDERHANA (6/45 = 13.3%). Disemak silang dengan analisis V7 dan laporan asal; satu isu tertinggal (RM4,800, para 3.3.2) dibetulkan oleh juruaudit, mendorong peraturan V9 "kelemahan berbeza sifat = ID berasingan".
 
-Bahan V6/V7 kekal dalam folder `downloads/` dan sejarah Git sebagai arkib, tetapi tidak diterbitkan ke Pages.
+## Logik (ringkas)
+
+- Kategori K1–K7 (sifat dahulu K7 → K2 → K5 → K6, kemudian punca K4 / K3 / K1). Skor = Kemungkinan x Impak; Rendah 1–4, Sederhana 5–8, Tinggi 9–12, Kritikal 13–16.
+- Keseluruhan: SEPARA → KRITIKAL → TINGGI (≥ 33.3%) → SEDERHANA (10%–33.3% atau isu berulang merentas tahun) → RENDAH.
+- Fokus pengurusan: skor tertinggi → K7/K2 → isu berulang → nilai RM terbesar.
 
 ## Semakan dan penerbitan
 
@@ -42,7 +40,7 @@ python tests/check_site.py
 python -m http.server 8765 --bind 127.0.0.1 --directory .
 ```
 
-Workflow `.github/workflows/pages.yml` menjalankan semakan kemudian menerbitkan hanya HTML, aset dan fail muat turun V8. Push ke main mencetuskan GitHub Pages.
+Workflow `.github/workflows/pages.yml` menjalankan semakan kemudian menerbitkan hanya HTML, penukar, aset demo dan fail muat turun V9. Push ke main mencetuskan GitHub Pages.
 
 Jangan terbitkan laporan audit sebenar, maklumat akses, token atau kata laluan. Hasil skill ialah draf bantuan AI untuk semakan juruaudit.
 

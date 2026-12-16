@@ -1,4 +1,4 @@
-name: Deploy Skill V8 training site to Pages
+name: Deploy Skill V9 training site to Pages
 
 on:
   push:
@@ -32,10 +32,11 @@ jobs:
       - name: Stage public training materials only
         run: |
           set -eu
-          mkdir -p _site/assets _site/downloads
-          cp index.html .nojekyll _site/
+          mkdir -p _site/assets/demo _site/downloads
+          cp index.html penukar.html .nojekyll _site/
           cp assets/jata-negara.svg assets/mohamad-nurakmal.png assets/slide-gems-qr.png _site/assets/
-          for file in Markah_Risiko_4x4.pdf Arahan_Skill_V8.txt Panduan_Analisis_UA_V8.md Contoh_Laporan_Sintetik_V8.txt; do
+          cp assets/demo/*.webp _site/assets/demo/
+          for file in Markah_Risiko_4x4.pdf Arahan_Skill_V9.txt Panduan_Analisis_UA_V8.md; do
             cp "downloads/$file" _site/downloads/
           done
 

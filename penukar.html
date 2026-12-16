@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Penukar PDF ke Teks · Skill V9 UAD</title>
+  <link rel="icon" href="assets/jata-negara.svg">
+  <style>
+    :root { --brand: #0b3a6e; --accent: #1f5fad; --soft: #eaf1fa; --ink: #14213d; --text: #2b3445; --muted: #5a6577; --line: #dde3ea; --bg: #f4f6f9; --ok: #2f6b4f; --ok-bg: #e8f2ec; --warn: #8a5a08; --warn-bg: #fbf1de; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Inter", "Segoe UI", system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+    header img { width: 36px; height: 36px; }
+    header b { display: block; color: var(--ink); }
+    header small { color: var(--muted); }
+    header a { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 16px 40px; }
+    h1 { font-size: 26px; color: var(--ink); margin: 0 0 6px; }
+    .lead { color: var(--muted); margin: 0 0 18px; }
+    .langkah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; padding: 0; list-style: none; counter-reset: l; }
+    .langkah li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+    .langkah li::before { counter-increment: l; content: counter(l); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; }
+    .zon { display: grid; place-items: center; gap: 8px; padding: 34px 16px; border: 2px dashed #9db3cf; border-radius: 16px; background: #fff; text-align: center; cursor: pointer; transition: background .2s, border-color .2s; }
+    .zon.atas { background: var(--soft); border-color: var(--accent); }
+    .zon b { font-size: 18px; color: var(--ink); }
+    .zon span { color: var(--muted); font-size: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 600 14px/1 inherit; cursor: pointer; text-decoration: none; }
+    .btn.utama { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    #senarai { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 8px; }
+    #senarai li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+    #senarai .nama { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+    #senarai small { display: block; color: var(--muted); font-weight: 400; }
+    #senarai .ok small { color: var(--ok); }
+    #senarai .amaran small { color: var(--warn); }
+    .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 6px; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    .nota { background: var(--ok-bg); border-left: 4px solid var(--ok); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 18px; }
+    .nota.kuning { background: var(--warn-bg); border-color: var(--warn); }
+    @media (max-width: 640px) { .langkah { grid-template-columns: 1fr; } header a { display: none; } }
+  </style>
+</head>
+<body>
+  <header><img src="assets/jata-negara.svg" alt=""><div><b>Penukar PDF ke Teks</b><small>Unit Audit Dalam, Kementerian Pendidikan Tinggi</small></div><a href="index.html#5">← Kembali ke panduan</a></header>
+  <main>
+    <h1>Tukar laporan PDF kepada teks bermuka surat</h1>
+    <p class="lead">Skill V9 lebih pantas dan tepat dengan fail teks. Setiap halaman ditanda <b>m/s N</b> supaya rujukan muka surat kekal tepat.</p>
+    <ol class="langkah"><li>Pilih semua PDF laporan <b>satu universiti</b>.</li><li>Klik <b>Muat turun semua</b>.</li><li>Muat naik fail <b>.txt</b> ke Skill V9, taip <b>MULA</b>.</li></ol>
+    <label class="zon" id="zon"><input type="file" id="fail" accept="application/pdf,.pdf" multiple hidden><b>📄 Seret PDF ke sini atau klik untuk pilih</b><span>Boleh pilih beberapa fail sekali gus</span></label>
+    <ul id="senarai" aria-live="polite"></ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn utama" id="semua" type="button" disabled>⬇️ Muat turun semua (.txt)</button><button class="btn" id="kosong" type="button" disabled>Kosongkan</button></div>
+    <p class="nota">🔒 Fail diproses <b>dalam pelayar anda sahaja</b>. Tiada laporan dihantar ke mana-mana pelayan.</p>
+    <p class="nota kuning">PDF imbasan (gambar tanpa teks) tidak dapat ditukar. Bagi fail itu, muat naik PDF asal terus ke Gemini.</p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const hasil = [], senarai = document.getElementById("senarai"), semua = document.getElementById("semua"), kosong = document.getElementById("kosong"), zon = document.getElementById("zon");
+    const muatTurun = (nama, teks) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([teks], { type: "text/plain;charset=utf-8" })); a.download = nama; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
+    async function tukar(fail) {
+      const li = document.createElement("li"); li.innerHTML = `<div><span class="nama"></span><small>Membaca…</small><div class="bar"><i></i></div></div><button class="btn" type="button" disabled>⬇️ .txt</button>`;
+      li.querySelector(".nama").textContent = fail.name; senarai.appendChild(li);
+      const nota = li.querySelector("small"), bar = li.querySelector(".bar i"), btn = li.querySelector("button");
+      try {
+        const pdf = await pdfjsLib.getDocument({ data: await fail.arrayBuffer() }).promise, asas = fail.name.replace(/\.pdf$/i, ""), bahagian = []; let huruf = 0;
+        for (let n = 1; n <= pdf.numPages; n++) {
+          const isi = await (await pdf.getPage(n)).getTextContent();
+          const teks = isi.items.map(x => x.str + (x.hasEOL ? "\n" : "")).join("").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+          huruf += teks.replace(/\s/g, "").length;
+          bahagian.push(`=== ${asas} · m/s ${n} daripada ${pdf.numPages} ===\n${teks}`);
+          bar.style.width = `${n / pdf.numPages * 100}%`;
+        }
+        const keluaran = `FAIL: ${fail.name}\nNOTA: "m/s N" ialah nombor halaman PDF (buka PDF asal pada halaman ini untuk menyemak).\n\n` + bahagian.join("\n\n") + "\n";
+        const imbasan = huruf < pdf.numPages * 80;
+        const item = { nama: asas + ".txt", teks: keluaran }; if (!imbasan) hasil.push(item);
+        li.className = imbasan ? "amaran" : "ok";
+        nota.textContent = imbasan ? `${pdf.numPages} halaman · teks sangat sedikit (mungkin PDF imbasan). Muat naik PDF asal.` : `${pdf.numPages} halaman · ${huruf.toLocaleString("ms-MY")} aksara · siap`;
+        btn.disabled = imbasan; btn.onclick = () => muatTurun(item.nama, item.teks);
+      } catch (e) { li.className = "amaran"; nota.textContent = "Tidak dapat dibaca: " + (e.message || e); }
+      semua.disabled = !hasil.length; kosong.disabled = false;
+    }
+    async function proses(fail) { for (const f of fail) if (/\.pdf$/i.test(f.name) || f.type === "application/pdf") await tukar(f); }
+    document.getElementById("fail").addEventListener("change", e => { proses([...e.target.files]); e.target.value = ""; });
+    ["dragenter", "dragover"].forEach(t => zon.addEventListener(t, e => { e.preventDefault(); zon.classList.add("atas"); }));
+    ["dragleave", "drop"].forEach(t => zon.addEventListener(t, e => { e.preventDefault(); zon.classList.remove("atas"); }));
+    zon.addEventListener("drop", e => proses([...e.dataTransfer.files]));
+    semua.onclick = async () => { for (const h of hasil) { muatTurun(h.nama, h.teks); await new Promise(r => setTimeout(r, 700)); } };
+    kosong.onclick = () => { hasil.length = 0; senarai.innerHTML = ""; semua.disabled = kosong.disabled = true; };
+  </script>
+</body>
+</html>
