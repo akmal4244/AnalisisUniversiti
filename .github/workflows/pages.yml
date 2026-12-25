@@ -36,7 +36,7 @@ jobs:
           cp index.html penukar.html .nojekyll _site/
           cp assets/jata-negara.svg assets/mohamad-nurakmal.png assets/slide-gems-qr.png _site/assets/
           cp assets/demo/*.webp _site/assets/demo/
-          for file in Markah_Risiko_4x4.pdf Arahan_Skill_V9.txt Panduan_Analisis_UA_V8.md; do
+          for file in Markah_Risiko_4x4.pdf Arahan_Skill_V10.txt Panduan_Analisis_UA_V10.md Templat_Analisis_UA_AuditMe.xlsx; do
             cp "downloads/$file" _site/downloads/
           done
 

@@ -1,9 +1,8 @@
-"""Static invariants for the public training site (Skill V9); Python standard library only."""
+"""Static invariants for the public training site (Skill V10); Python standard library only."""
 from collections import Counter
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +11,7 @@ CATEGORIES = [
     "Tadbir Urus", "Tiada Mandat", "Kesilapan / Isu Teknikal", "Kecuaian",
     "Pembaziran", "Pemborosan", "Penyelewengan / Ketirisan",
 ]
-DOWNLOADS = ["Markah_Risiko_4x4.pdf", "Arahan_Skill_V9.txt", "Panduan_Analisis_UA_V8.md"]
+DOWNLOADS = ["Markah_Risiko_4x4.pdf", "Arahan_Skill_V10.txt", "Panduan_Analisis_UA_V10.md", "Templat_Analisis_UA_AuditMe.xlsx"]
 
 
 class Site(HTMLParser):
@@ -52,11 +51,11 @@ assert re.findall(r'<dt><span class="kno">\d</span>(.*?)</dt>', kategori_dl) == 
 assert not re.search(r"K[1-7]", re.sub(r"<style.*?</style>|<script.*?</script>", "", html, flags=re.S)), "Kod K1-K7 mengelirukan; guna nama kategori"
 for legacy in ("1gVfBexcoz7m6RuwtzZM26kSmME-b7gld", "1trtwrsFdttS8hysOqr8NTfcGOal5ypMb", "/gems/edit/", "gemini.google.com/u/", "?e="):
     assert legacy not in html, f"Legacy or owner-only URL: {legacy}"
-assert p.urls.count(SKILL_URL) >= 4, "Slides 1, 3, 4 and 11 must open the shared V9 skill"
+assert p.urls.count(SKILL_URL) >= 4, "Slides 1, 3, 4 and 11 must open the shared V10 skill"
 assert re.search(r'<pre\b[^>]*id="gem-link"[^>]*>' + re.escape(SKILL_URL) + r'</pre>', html), "Copied skill URL differs"
 assert re.search(r'<pre\b[^>]*id="prompt-mula"[^>]*>MULA</pre>', html)
-assert "Analisis Universiti Awam" in text and "Buka Skill V9" in text and "Custom Gemini V9" not in text
-assert "V8" not in re.sub(r"Panduan_Analisis_UA_V8\.md|Gem V7|Skill V8", "", text), "Stale V8 wording"
+assert "Analisis Universiti Awam" in text and "Buka Skill V10" in text and "Custom Gemini V10" not in text
+assert "V8" not in re.sub(r"Gem V7|Skill V8", "", text), "Stale V8 wording"
 assert not re.search(r'<details\b[^>]*id="gem-downloads"[^>]*\bopen\b', html), "Optional downloads must start collapsed"
 assert not re.search(r"Rendah\s*[:=(]?\s*1\s*[-–]\s*3\b", text), "Wrong Low band"
 assert not re.search(r"Sederhana\s*[:=(]?\s*4\s*[-–]\s*8\b", text), "Wrong Moderate band"
@@ -93,35 +92,27 @@ for name in DOWNLOADS:
     if path.suffix == ".pdf":
         assert path.read_bytes().startswith(b"%PDF-"), "Invalid risk PDF"
 
-arahan = (ROOT / "downloads/Arahan_Skill_V9.txt").read_text(encoding="utf-8")
-panduan = (ROOT / "downloads/Panduan_Analisis_UA_V8.md").read_text(encoding="utf-8")
+arahan = (ROOT / "downloads/Arahan_Skill_V10.txt").read_text(encoding="utf-8")
+panduan = (ROOT / "downloads/Panduan_Analisis_UA_V10.md").read_text(encoding="utf-8")
 for category in CATEGORIES:
     assert category in arahan, f"Arahan: missing {category}"
     assert category in panduan, f"Panduan: missing {category}"
-assert arahan.count("LANGKAH ") >= 5 and "daripada 5" in arahan, "Five guided steps"
+assert arahan.count("LANGKAH ") >= 4 and "daripada 4" in arahan and "daripada 5" not in arahan, "Four guided steps"
 for must in ("Rujukan", "PU[n]-[KOD]-[NN]", "TERUSKAN", "MULA", "Semakan Automatik", "SEPARA — belum lengkap",
-             "Kemungkinan x Impak", "Jadual D0", "Penukar PDF UAD", "FORMAT WAJIB", "PEMPROSESAN BERPERINGKAT"):
-    assert must in arahan, f"Arahan V9 missing: {must}"
+             "Kemungkinan x Impak", "Jadual D0", "Penukar PDF UAD", "FORMAT WAJIB", "AUDITME", "Syor Audit (ringkas)", "PEMPROSESAN BERPERINGKAT"):
+    assert must in arahan, f"Arahan V10 missing: {must}"
 assert "1–4 Rendah | 5–8 Sederhana | 9–12 Tinggi | 13–16 Kritikal" in arahan
-# Susunan SLAID ikut keperluan pengurusan.
-urutan = ["1. Tajuk Pengauditan", "2. Isu Berulang", "3. Senarai Isu Mengikut Pengauditan", "4. Senarai Isu Mengikut Kategori", "5. Fokus Pengurusan Tertinggi"]
-kedudukan = [arahan.index(u) for u in urutan]
-assert kedudukan == sorted(kedudukan), "SLAID order"
-image = json.loads(re.search(r"```json\n(.*?)\n```", panduan, re.S).group(1))
-assert [c["kod"] for c in image["taburan_7_kategori"]] == [f"K{i}" for i in range(1, 8)]
-
 sections = {int(n): body for n, body in re.findall(r'<section\b[^>]*data-slide="(\d+)"[^>]*>(.*?)</section>', html, re.S)}
 sections = {n: re.sub(r'<[^>]+>', '', body) for n, body in sections.items()}  # banding teks tanpa tag (tajuk ada <em>)
 assert "Kenapa Skill, bukan Gem?" in sections[2]
 assert "Aliran analisis langkah demi langkah" in sections[3]
-assert not re.search(r"Skill V[1-8]|Custom Gemini V", re.sub(r"<style.*?</style>", "", html, flags=re.S)), "Nama atau versi lama"
+assert not re.search(r"Skill V[1-9]\b|Custom Gemini V", re.sub(r"<style.*?</style>", "", html, flags=re.S)), "Nama atau versi lama"
 assert "STATUS-UA" not in html and 'href="#12"' not in html, "Slaid Pemantauan telah dibuang"
 assert 'href="penukar.html"' in html and (ROOT / "penukar.html").is_file()
-assert "Buat rumusan visual menggunakan Gemini Image" in sections[10] and "sembang Gemini baharu" in sections[10]
-template_url = "https://docs.google.com/presentation/d/1qAY56GkkvYxQsKS5fhZaSlzfs1uqvOBn/edit?usp=sharing&ouid=105726279532383248637&rtpof=true&sd=true"
-assert template_url in p.urls
+assert "Masukkan hasil ke dalam AuditMe" in sections[10] and "TKUAD" in sections[10]
+assert not re.search(r"\bSLAID\b|\bJSON\b", text), "Slaid dan JSON digugurkan dalam V10"
 assert "Tanggungjawab juruaudit" in sections[9]
-assert "sedia dimasukkan ke templat slaid" in sections[1]
+assert "sedia dimasukkan ke sistem AuditMe" in sections[1]
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 assert SKILL_URL in readme
 
@@ -131,5 +122,5 @@ for name in DOWNLOADS + ["penukar.html", "assets/demo"]:
     assert name in workflow, f"Omitted from deployment: {name}"
 
 print(f"PASS: {len(p.slides)} slides; {len(p.ids)} unique IDs; {len(p.copy_targets)} clipboard controls")
-print("PASS: V9 skill link, MULA prompt, K1–K7 order, risk bands and 4x4 matrix")
-print("PASS: demo frames, downloads, penukar PDF, SLAID order and allowlisted Pages artifact")
+print("PASS: V10 skill link, MULA prompt, K1–K7 order, risk bands and 4x4 matrix")
+print("PASS: demo frames, downloads, penukar PDF and allowlisted Pages artifact")

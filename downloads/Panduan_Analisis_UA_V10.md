@@ -1,5 +1,5 @@
 # Panduan Analisis UA Ringkas — Rujukan Kaedah
-## Versi 1.0 (Disember 2026)
+## Versi 2.0 (Skill V10, Disember 2026)
 
 Fail ini rujukan KAEDAH sahaja. Ia bukan sumber dapatan audit. Semua fakta mesti datang daripada laporan yang dimuat naik.
 
@@ -70,54 +70,10 @@ Skor Risiko = Kemungkinan (L) × Impak (I). Maksimum 16.
 - Isu yang sama muncul dalam laporan tahun berbeza = isu kronik (punca akar belum selesai).
 - Pendapat/Syor Audit yang diulang dalam banyak penemuan satu tajuk = isu tadbir urus peringkat tajuk.
 
-## 4. Templat Slaid Ringkasan (rujukan susun atur, perintah "SLAID")
-1. Muka depan: Ringkasan Laporan Pengauditan — Pejabat Audit Dalam [Universiti] — KPT.
-2. Skop Audit dan Tempoh; Senarai Pengauditan [Universiti] pada Tahun [X]: Bil | Tajuk Audit.
-3. Isu Audit Berulang.
-4. Matriks Isu Berulang: Bil | Isu Berulang | lajur setiap PTj (tanda ✔).
-5. Petunjuk Tahap Risiko (jadual di atas).
-6–9. Isu Audit Mengikut Kategori dan Tahap Risiko — satu jadual bagi setiap kategori K1–K7: Bil | Tajuk Audit | Isu Audit | Skor Risiko | Tahap Risiko Isu.
-10. Imej papan pemuka rumusan (dijana melalui Gemini).
-11. Sekian, terima kasih.
+## 4. Selepas analisis siap
+Hasil ditampal ke dalam sistem AuditMe. AuditMe menyemak skor, mengira ringkasan, menghantar isu kepada TKUAD untuk disahkan dan membentangkannya. Slaid dan imej tidak lagi diperlukan.
 
-## 5. Templat JSON Imej Rumusan
-Isi semua nilai dengan data sebenar daripada analisis. Buang medan yang tiada data. Jangan tulis "N/A", "Tiada markah rasmi" atau tanda sempang.
-
-```json
-{
-  "arahan_utama": "JANA SATU IMEJ infografik papan pemuka rumusan audit 16:9 sahaja. Jangan balas teks. Semua teks dalam imej Bahasa Melayu Malaysia, ejaan tepat, fon besar dan mudah dibaca oleh pengurusan atasan.",
-  "gaya": "papan pemuka audit korporat moden, latar putih, biru tua dan biru muda, kad sudut membulat, ikon garis profesional",
-  "nisbah": "16:9",
-  "header": {
-    "tajuk": "RUMUSAN PENEMUAN & RISIKO AUDIT DALAM",
-    "institusi": "<nama universiti>",
-    "tempoh": "<tahun/tempoh>"
-  },
-  "kad_tajuk_pengauditan": [
-    {"bil": 1, "kod": "<KOD>", "tajuk": "<tajuk ringkas>", "ptj": "<PTj>", "markah_penarafan": "<hanya jika rasmi>", "bil_isu": 0, "isu_berulang": 0, "tahap_risiko": "<Rendah/Sederhana/Tinggi/Kritikal>"}
-  ],
-  "taburan_7_kategori": [
-    {"kod": "K1", "kategori": "TADBIR URUS", "bil": 0},
-    {"kod": "K2", "kategori": "TIADA MANDAT", "bil": 0},
-    {"kod": "K3", "kategori": "KESILAPAN / ISU TEKNIKAL", "bil": 0},
-    {"kod": "K4", "kategori": "KECUAIAN", "bil": 0},
-    {"kod": "K5", "kategori": "PEMBAZIRAN", "bil": 0},
-    {"kod": "K6", "kategori": "PEMBOROSAN", "bil": 0},
-    {"kod": "K7", "kategori": "PENYELEWENGAN / KETIRISAN", "bil": 0}
-  ],
-  "ringkasan_risiko": {"kritikal": 0, "tinggi": 0, "sederhana": 0, "rendah": 0, "tahap_keseluruhan": "<tahap>"},
-  "isu_berulang_utama": ["<isu 1>", "<isu 2>"],
-  "fokus_pengurusan": [
-    {"id": "<PU1-KOD-01>", "isu": "<maks 12 patah perkataan>", "tahap": "<tahap>"}
-  ],
-  "rumusan_eksekutif": "<2 ayat ringkas>",
-  "footer": "Unit Audit Dalam, Kementerian Pendidikan Tinggi",
-  "warna_tahap_risiko": {"Kritikal": "merah", "Tinggi": "jingga", "Sederhana": "kuning", "Rendah": "hijau"},
-  "larangan": ["Jangan cipta angka, markah, ID atau nama yang tiada dalam data", "Jangan guna Bahasa Inggeris atau Indonesia", "Jangan paparkan teks kecil yang tidak boleh dibaca"]
-}
-```
-
-## 6. Glosari
+## 5. Glosari
 - **UA:** Universiti Awam.
 - **PTj:** Pusat Tanggungjawab (fakulti, jabatan, pusat).
 - **Tajuk Pengauditan:** satu laporan audit bagi satu skop (contoh Pengurusan Geran Penyelidikan).

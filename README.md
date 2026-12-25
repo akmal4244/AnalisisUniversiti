@@ -1,6 +1,6 @@
 # Analisis Universiti Awam
 
-Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan universiti awam dengan **Gemini Skill V9**. 11 slaid statik: aliran kerja beranimasi, demo tangkapan skrin langkah demi langkah, contoh sebenar UPNM dan tanggungjawab juruaudit. Slaid Pemantauan (status 20 UA, cara lapor kemajuan) dibuang buat sementara pada 16 Dis 2026; boleh dipulihkan daripada sejarah git (commit 024f973).
+Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan universiti awam dengan **Gemini Skill V10**. 11 slaid statik: aliran kerja beranimasi, demo tangkapan skrin langkah demi langkah, contoh sebenar UPNM dan tanggungjawab juruaudit. Slaid Pemantauan (status 20 UA, cara lapor kemajuan) dibuang buat sementara pada 16 Dis 2026; boleh dipulihkan daripada sejarah git (commit 024f973).
 
 **Laman:** https://akmal4244.github.io/AnalisisUniversiti/#1 (alamat lama akmal4244.github.io/V2CustomGeminiAUD dialihkan ke sini)
 
@@ -10,17 +10,17 @@ Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan
 - Skill = satu pakej (arahan + fail panduan). Pemilik kemas kini sekali; semua pengguna yang memasang terus dapat versi terkini.
 - Pengguna hanya taip `MULA` dan `TERUSKAN`; tiada prompt panjang.
 
-## Mulakan analisis (V9)
+## Mulakan analisis (V10)
 
-1. Kali pertama: buka [Skill V9 `analisis-universiti-v9`](https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing) dengan akaun @mohe.gov.my → **Add skill** → **Add**.
-2. Gemini → Skills → `analisis-universiti-v9` → **Use now**. Model **Carbon + High**; jika ralat berulang atau kuota habis, **Neon + High**.
+1. Kali pertama: buka [Skill V10 `analisis-universiti-v10`](https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing) dengan akaun @mohe.gov.my → **Add skill** → **Add**.
+2. Gemini → Skills → `analisis-universiti-v10` → **Use now**. Model **Carbon + High**; jika ralat berulang atau kuota habis, **Neon + High**.
 3. Tukar PDF laporan satu universiti kepada teks dengan [Penukar PDF](https://akmal4244.github.io/AnalisisUniversiti/penukar.html) (dalam pelayar sahaja), muat naik fail `.txt`, taip `MULA`.
-4. Taip `TERUSKAN` selepas setiap jawapan: Langkah 1 tajuk → Langkah 2 satu tajuk setiap jawapan (Jadual D0 liputan para + Jadual D) → Langkah 3 isu berulang → Langkah 4 isu ikut kategori → Langkah 5 fokus pengurusan tertinggi, JSON imej, Semakan Automatik.
+4. Taip `TERUSKAN` selepas setiap jawapan: Langkah 1 tajuk → Langkah 2 satu tajuk setiap jawapan (Jadual D0 liputan para + Jadual D) → Langkah 3 isu berulang → Langkah 4 ringkasan kategori, fokus pengurusan, rumusan dan Semakan Automatik.
 5. Jika keluar ralat: klik **Try again**. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
 6. Juruaudit semak: bilangan tajuk, Jadual D0 (tiada para tertinggal), sekurang-kurangnya 3 rujukan m/s dengan laporan asal, semua ✅. Tulis pembetulan terus kepada skill jika ada isu tertinggal.
-7. Taip `SLAID`: tajuk pengauditan → isu berulang → isu ikut pengauditan → isu ikut kategori → fokus pengurusan tertinggi.
+7. Salin sembang (Ctrl+A, Ctrl+C) dan tampal dalam AuditMe > Analisis Universiti > Masukkan Analisis. Di telefon, taip `AUDITME` dan salin jawapan itu.
 
-Skill V9 dimiliki akaun akmal4244@gmail.com (dikongsi melalui pautan, lihat sahaja); analisis dijalankan dalam akaun MyGovUC. Arahan penuh: [downloads/Arahan_Skill_V9.txt](downloads/Arahan_Skill_V9.txt).
+Skill V10 dimiliki akaun akmal4244@gmail.com (dikongsi melalui pautan, lihat sahaja); analisis dijalankan dalam akaun MyGovUC. Arahan penuh: [downloads/Arahan_Skill_V10.txt](downloads/Arahan_Skill_V10.txt).
 
 ## Ujian sebenar (16 Dis 2026, UPNM, 4 laporan, 211 halaman)
 
@@ -40,7 +40,7 @@ python tests/check_site.py
 python -m http.server 8765 --bind 127.0.0.1 --directory .
 ```
 
-Workflow `.github/workflows/pages.yml` menjalankan semakan kemudian menerbitkan hanya HTML, penukar, aset demo dan fail muat turun V9. Push ke main mencetuskan GitHub Pages.
+Workflow `.github/workflows/pages.yml` menjalankan semakan kemudian menerbitkan hanya HTML, penukar, aset demo dan fail muat turun V10. Push ke main mencetuskan GitHub Pages.
 
 Jangan terbitkan laporan audit sebenar, maklumat akses, token atau kata laluan. Hasil skill ialah draf bantuan AI untuk semakan juruaudit.
 
