@@ -22,10 +22,10 @@ Empat video pendek (BM, sari kata, data rekaan): https://akmal4244.github.io/Ana
 ## Mulakan analisis (V10)
 
 1. Kali pertama: buka [Skill V10 `analisis-universiti-v10`](https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing) dengan akaun @mohe.gov.my → **Add skill** → **Add**.
-2. Gemini → Skills → `analisis-universiti-v10` → **Use now**. Model **Carbon + High**; jika ralat berulang atau kuota habis, **Neon + High**.
+2. Gemini → Skills → `analisis-universiti-v10` → **Use now**. Model **Carbon + High**; jika ralat berulang, lambat atau kuota habis, **Neon + High** atau **Auto**.
 3. Tukar PDF laporan satu universiti kepada teks dengan [Penukar PDF](https://akmal4244.github.io/AnalisisUniversiti/penukar.html) (dalam pelayar sahaja), muat naik fail `.txt`, taip `MULA`.
 4. Taip `TERUSKAN` selepas setiap jawapan: Langkah 1 tajuk → Langkah 2 satu tajuk setiap jawapan (Jadual D0 liputan para + Jadual D) → Langkah 3 isu berulang → Langkah 4 ringkasan kategori, fokus pengurusan, rumusan dan Semakan Automatik.
-5. Jika keluar ralat: tekan ikon **ulang** di bawah jawapan. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
+5. Jika keluar ralat: tekan ikon **ulang** di bawah jawapan, kemudian **Try again** jika menu keluar. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
 6. Juruaudit semak: bilangan tajuk, Jadual D0 (tiada para tertinggal), sekurang-kurangnya 3 rujukan m/s dengan laporan asal, semua ✅. Tulis pembetulan terus kepada skill jika ada isu tertinggal.
 7. Taip `AUDITME`, salin jawapan itu dan tampal dalam AuditMe > Analisis Universiti > Masukkan Analisis. Menyalin seluruh sembang (Ctrl+A, Ctrl+C) juga diterima.
 
@@ -35,6 +35,12 @@ Skill V10 dimiliki akaun akmal4244@gmail.com (dikongsi melalui pautan, lihat sah
 
 - **V10.2 (29 Dis 2026, semasa):** jawapan `AUDITME` menyatakan bilangan isu setiap tajuk dan jumlah isu, supaya AuditMe dapat mengesan isu yang tertinggal semasa disalin. Kaedah kategori dan rubrik risiko dimasukkan terus dalam arahan; skor wajib bagi setiap isu.
 - V10 asal: [downloads/Arahan_Skill_V10.0_asal.txt](downloads/Arahan_Skill_V10.0_asal.txt).
+
+## Ujian V10.2 (29 Dis 2026, data rekaan)
+
+- Auto, akaun MOHE dan akaun biasa: lengkap hingga `AUDITME`; AuditMe membaca 7 daripada 7 isu.
+- Carbon High dan Neon High, akaun MOHE: gagal pada hari ujian, termasuk soalan biasa tanpa Skill (masalah perkhidmatan).
+- Skor boleh berbeza antara sembang; tahap keseluruhan turut berubah. Juruaudit mesti menyemak.
 
 ## Ujian sebenar (16 Dis 2026, UPNM, 4 laporan, 211 halaman)
 
