@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Tutorial Skill V10 · Analisis Universiti Awam</title>
+  <meta name="description" content="Empat video pendek: pasang Skill V10, muat naik laporan audit, ikut empat langkah analisis dan masukkan hasil ke dalam AuditMe.">
+  <link rel="icon" href="assets/jata-negara.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root { --ink: #0f172a; --text: #1e293b; --muted: #526079; --line: #e2e8f0; --bg: #f6f8fc; --accent: #3b4fc4; --soft: #eef1ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+    header img { width: 38px; height: 32px; object-fit: contain; }
+    header b { display: block; color: var(--ink); line-height: 1.25; } header small { color: var(--muted); }
+    header a { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    main { max-width: 1240px; margin: 0 auto; padding: 22px 20px 44px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+    h1 { grid-column: 1 / -1; margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; color: var(--ink); }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #0a0f2b; box-shadow: 0 18px 40px rgba(15, 23, 42, .18); }
+    h2 { margin: 16px 0 10px; font-size: 22px; line-height: 1.3; color: var(--ink); }
+    .langkah { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .langkah button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--text); font: 600 15px/1.3 inherit; font-family: inherit; cursor: pointer; text-align: left; }
+    .langkah button small { color: var(--accent); font-size: 14px; font-weight: 700; margin-right: 6px; }
+    .langkah button:hover, .langkah button.kini { border-color: var(--accent); background: var(--soft); }
+    .senarai { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .senarai a { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border: 2px solid transparent; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .1); color: var(--ink); text-decoration: none; }
+    .senarai a:hover { border-color: #c5cdf5; } .senarai a.kini { border-color: var(--accent); background: var(--soft); }
+    .senarai img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .senarai b { display: block; font-size: 15.5px; line-height: 1.3; } .senarai small { color: var(--muted); font-size: 14px; }
+    .tindakan { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+    .btn.utama { background: var(--accent); border-color: var(--accent); color: #fff; }
+    :focus-visible { outline: 3px solid #8ea0ff; outline-offset: 2px; }
+    @media (max-width: 900px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 36px; gap: 18px; } header { padding: 8px 14px; } header small { display: none; } video { border-radius: 12px; } .btn { flex: 1 1 100%; } }
+  </style>
+</head>
+<body>
+  <header><img src="assets/jata-negara.svg" alt=""><div><b>Analisis Universiti Awam</b><small>Unit Audit Dalam, Kementerian Pendidikan Tinggi</small></div><a href="index.html#1">← Panduan</a></header>
+  <main>
+    <h1>Video tutorial Skill V10</h1>
+    <section aria-live="polite">
+      <video id="pemain" controls playsinline preload="none" src="assets/video/1-pasang-skill-v10.mp4" poster="assets/video/kulit-1.webp"></video>
+      <h2 id="tajuk">1. Pasang Skill V10</h2>
+      <ol class="langkah" id="langkah"></ol>
+      <div class="tindakan">
+        <a class="btn utama" href="https://gemini.google.com/customize/skills/d/1R3oHF-3iB8xXr3PUe7Jr9VMD3mmcAL9g?usp=sharing" target="_blank" rel="noopener">Buka Skill V10</a>
+        <a class="btn" href="penukar.html">Penukar PDF</a>
+        <a class="btn" id="simpan" href="assets/video/1-pasang-skill-v10.mp4" download>Muat turun video</a>
+      </div>
+    </section>
+    <nav aria-label="Senarai video"><ul class="senarai"><li><a href="#1" data-v="1"><img src="assets/video/kulit-1.webp" alt="" width="1280" height="720" loading="lazy"><span><b>1. Pasang Skill V10</b><small>1:08 minit</small></span></a></li><li><a href="#2" data-v="2"><img src="assets/video/kulit-2.webp" alt="" width="1280" height="720" loading="lazy"><span><b>2. Muat naik laporan audit</b><small>1:26 minit</small></span></a></li><li><a href="#3" data-v="3"><img src="assets/video/kulit-3.webp" alt="" width="1280" height="720" loading="lazy"><span><b>3. Empat langkah analisis</b><small>1:23 minit</small></span></a></li><li><a href="#4" data-v="4"><img src="assets/video/kulit-4.webp" alt="" width="1280" height="720" loading="lazy"><span><b>4. Semak dan masukkan ke AuditMe</b><small>1:26 minit</small></span></a></li></ul></nav>
+  </main>
+  <script>
+    const VIDEO = [{"id": 1, "fail": "assets/video/1-pasang-skill-v10.mp4", "kulit": "assets/video/kulit-1.webp", "tajuk": "Pasang Skill V10", "masa": "1:08", "langkah": [["Buka pautan Skill", 11.3], ["Pasang Skill", 24.3], ["Semak pemasangan", 36.4], ["Tekan Use now", 49.0]]}, {"id": 2, "fail": "assets/video/2-muat-naik-laporan-audit.mp4", "kulit": "assets/video/kulit-2.webp", "tajuk": "Muat naik laporan audit", "masa": "1:26", "langkah": [["Tukar PDF kepada teks", 10.0], ["Pilih model", 32.1], ["Muat naik fail teks", 45.4], ["Taip MULA", 59.2]]}, {"id": 3, "fail": "assets/video/3-empat-langkah-analisis.mp4", "kulit": "assets/video/kulit-3.webp", "tajuk": "Empat langkah analisis", "masa": "1:23", "langkah": [["Semak universiti dan tajuk", 10.0], ["Semak senarai isu", 25.3], ["Semak isu berulang", 50.6], ["Semak ringkasan", 60.5]]}, {"id": 4, "fail": "assets/video/4-masukkan-ke-auditme.mp4", "kulit": "assets/video/kulit-4.webp", "tajuk": "Semak dan masukkan ke AuditMe", "masa": "1:26", "langkah": [["Semak dengan laporan asal", 9.3], ["Salin hasil analisis", 24.4], ["Tampal dalam AuditMe", 34.3], ["Simpan analisis", 48.7], ["Hantar kepada TKUAD", 62.0]]}];
+    const $ = (i) => document.getElementById(i), pemain = $("pemain");
+    let kini = VIDEO[0];
+    const minit = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    function buka(id, main) {
+      const v = VIDEO.find((x) => x.id === Number(id)) || VIDEO[0];
+      if (v !== kini) { pemain.src = v.fail; pemain.poster = v.kulit; }
+      kini = v;
+      $("tajuk").textContent = `${v.id}. ${v.tajuk}`;
+      $("simpan").href = v.fail;
+      $("langkah").replaceChildren(...v.langkah.map(([nama, saat]) => {
+        const li = document.createElement("li"), b = document.createElement("button"), k = document.createElement("small");
+        b.type = "button"; k.textContent = minit(saat); b.append(k, nama); b.dataset.saat = saat;
+        b.onclick = () => { const pergi = () => { pemain.currentTime = saat; pemain.play(); }; if (pemain.readyState) pergi(); else { pemain.addEventListener("loadedmetadata", pergi, { once: true }); pemain.load(); } };
+        li.append(b); return li;
+      }));
+      document.querySelectorAll("[data-v]").forEach((a) => { const ya = Number(a.dataset.v) === v.id; a.classList.toggle("kini", ya); ya ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+      if (main) { pemain.play().catch(() => {}); if (innerWidth <= 900) scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+    document.querySelectorAll("[data-v]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", `#${a.dataset.v}`); buka(a.dataset.v, true); }));
+    addEventListener("hashchange", () => buka(location.hash.slice(1)));
+    pemain.addEventListener("timeupdate", () => { const b = [...$("langkah").querySelectorAll("button")]; const i = b.findLastIndex((x) => pemain.currentTime >= Number(x.dataset.saat)); b.forEach((x, j) => x.classList.toggle("kini", i === j)); });
+    pemain.addEventListener("ended", () => { const n = VIDEO.find((x) => x.id === kini.id + 1); if (n) { history.replaceState(null, "", `#${n.id}`); buka(n.id, true); } });
+    buka(location.hash.slice(1));
+  </script>
+</body>
+</html>

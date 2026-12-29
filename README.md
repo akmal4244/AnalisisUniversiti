@@ -4,6 +4,15 @@ Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan
 
 **Laman:** https://akmal4244.github.io/AnalisisUniversiti/#1 (alamat lama akmal4244.github.io/V2CustomGeminiAUD dialihkan ke sini)
 
+## Video tutorial
+
+Empat video pendek (BM, sari kata, data rekaan): https://akmal4244.github.io/AnalisisUniversiti/video.html
+
+1. Pasang Skill V10
+2. Muat naik laporan audit
+3. Empat langkah analisis
+4. Semak dan masukkan ke AuditMe
+
 ## Kenapa Skill, bukan Gem
 
 - Google memindahkan Gem kepada Skill; di akaun peribadi Gem kini baca sahaja.
@@ -16,11 +25,16 @@ Laman latihan Unit Audit Dalam (UAD), KPT untuk menganalisis laporan pengauditan
 2. Gemini → Skills → `analisis-universiti-v10` → **Use now**. Model **Carbon + High**; jika ralat berulang atau kuota habis, **Neon + High**.
 3. Tukar PDF laporan satu universiti kepada teks dengan [Penukar PDF](https://akmal4244.github.io/AnalisisUniversiti/penukar.html) (dalam pelayar sahaja), muat naik fail `.txt`, taip `MULA`.
 4. Taip `TERUSKAN` selepas setiap jawapan: Langkah 1 tajuk → Langkah 2 satu tajuk setiap jawapan (Jadual D0 liputan para + Jadual D) → Langkah 3 isu berulang → Langkah 4 ringkasan kategori, fokus pengurusan, rumusan dan Semakan Automatik.
-5. Jika keluar ralat: klik **Try again**. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
+5. Jika keluar ralat: tekan ikon **ulang** di bawah jawapan. Jika format jadual tidak keluar: taip `ULANG TAJUK [n]`.
 6. Juruaudit semak: bilangan tajuk, Jadual D0 (tiada para tertinggal), sekurang-kurangnya 3 rujukan m/s dengan laporan asal, semua ✅. Tulis pembetulan terus kepada skill jika ada isu tertinggal.
-7. Salin sembang (Ctrl+A, Ctrl+C) dan tampal dalam AuditMe > Analisis Universiti > Masukkan Analisis. Di telefon, taip `AUDITME` dan salin jawapan itu.
+7. Taip `AUDITME`, salin jawapan itu dan tampal dalam AuditMe > Analisis Universiti > Masukkan Analisis. Menyalin seluruh sembang (Ctrl+A, Ctrl+C) juga diterima.
 
 Skill V10 dimiliki akaun akmal4244@gmail.com (dikongsi melalui pautan, lihat sahaja); analisis dijalankan dalam akaun MyGovUC. Arahan penuh: [downloads/Arahan_Skill_V10.txt](downloads/Arahan_Skill_V10.txt).
+
+## Versi arahan
+
+- **V10.2 (29 Dis 2026, semasa):** jawapan `AUDITME` menyatakan bilangan isu setiap tajuk dan jumlah isu, supaya AuditMe dapat mengesan isu yang tertinggal semasa disalin. Kaedah kategori dan rubrik risiko dimasukkan terus dalam arahan; skor wajib bagi setiap isu.
+- V10 asal: [downloads/Arahan_Skill_V10.0_asal.txt](downloads/Arahan_Skill_V10.0_asal.txt).
 
 ## Ujian sebenar (16 Dis 2026, UPNM, 4 laporan, 211 halaman)
 

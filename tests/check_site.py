@@ -118,8 +118,17 @@ assert SKILL_URL in readme
 
 workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
 assert "path: _site" in workflow and "include-hidden-files: true" not in workflow
-for name in DOWNLOADS + ["penukar.html", "assets/demo"]:
+for name in DOWNLOADS + ["penukar.html", "video.html", "assets/demo", "assets/video"]:
     assert name in workflow, f"Omitted from deployment: {name}"
+
+video = (ROOT / "video.html").read_text(encoding="utf-8")
+assert p.urls.count("video.html") >= 2 and {f"video.html#{n}" for n in range(1, 5)} <= set(p.urls), "Video tutorial links"
+for fail in set(re.findall(r'assets/[a-z]+/[a-z0-9-]+\.(?:mp4|webp)', video)):
+    assert (ROOT / fail).is_file(), f"Missing video resource: {fail}"
+assert len(set(re.findall(r'assets/video/[a-z0-9-]+\.mp4', video))) == 4 and SKILL_URL in video
+assert "Jumlah isu: [N] isu" in arahan, "V10.2 count line"
+used = set(re.findall(r'assets/demo/([a-z0-9-]+\.webp)', html))
+assert used == {f.name for f in (ROOT / "assets/demo").glob("*.webp")}, "Unused demo screenshots"
 
 print(f"PASS: {len(p.slides)} slides; {len(p.ids)} unique IDs; {len(p.copy_targets)} clipboard controls")
 print("PASS: V10 skill link, MULA prompt, K1–K7 order, risk bands and 4x4 matrix")
